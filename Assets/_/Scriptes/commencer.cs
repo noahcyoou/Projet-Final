@@ -1,10 +1,17 @@
 using UnityEngine;
+
 using UnityEngine.SceneManagement;
 
-public class BouttonCommencer : MonoBehaviour
+public class MonScript : MonoBehaviour
+
 {
-    public void LoadScene(string Niveau 1)
+
+    public void ChangeLaScene(string sceneName)
+
     {
-        SceneManager.LoadScene(Niveau 1);
+
+        SceneManager.LoadScene(sceneName);
+
     }
+
 }
