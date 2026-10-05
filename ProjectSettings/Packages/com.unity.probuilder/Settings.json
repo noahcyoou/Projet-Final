@@ -79,12 +79,12 @@
             {
                 "type": "UnityEngine.Vector3, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
                 "key": "ShapeBuilder.LastSize.Cube",
-                "value": "{\"m_Value\":{\"x\":1.0,\"y\":3.999999761581421,\"z\":-20.25}}"
+                "value": "{\"m_Value\":{\"x\":-7.681949615478516,\"y\":0.9673554301261902,\"z\":-3.356200933456421}}"
             },
             {
                 "type": "UnityEngine.Vector3, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
                 "key": "ShapeBuilder.LastSize.Door",
-                "value": "{\"m_Value\":{\"x\":-8.75,\"y\":4.0,\"z\":1.0}}"
+                "value": "{\"m_Value\":{\"x\":6.159662246704102,\"y\":3.335103988647461,\"z\":-1.5493402481079102}}"
             },
             {
                 "type": "UnityEngine.Vector3, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
