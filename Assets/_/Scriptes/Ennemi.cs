@@ -1,15 +1,55 @@
+using System.Collections;
 using UnityEngine;
 
 public class Ennemi : MonoBehaviour
 {
+    public int vie = 3;
+    public Color hitColor = Color.red;
+    public float flashDuration = 0.15f;
+
+    Renderer[] renderers;
+    Color[] originalColors;
+    Coroutine flashRoutine;
+
+    void Start()
+    {
+        // includes the renderers on child objects
+        renderers = GetComponentsInChildren<Renderer>();
+        originalColors = new Color[renderers.Length];
+
+        for (int i = 0; i < renderers.Length; i++)
+        {
+            originalColors[i] = renderers[i].material.color;
+        }
+    }
+
     void OnCollisionEnter(Collision collision)
     {
-        Debug.Log("Collision avec : " + collision.gameObject.name + " | tag : " + collision.gameObject.tag);
-
         if (collision.gameObject.CompareTag("Projectile"))
         {
             Destroy(collision.gameObject);
-            Destroy(gameObject);
+            vie--;
+
+            if (vie <= 0)
+            {
+                Destroy(gameObject);
+            }
+            else
+            {
+                if (flashRoutine != null) StopCoroutine(flashRoutine);
+                flashRoutine = StartCoroutine(Flash());
+            }
         }
+    }
+
+    IEnumerator Flash()
+    {
+        foreach (Renderer r in renderers)
+            r.material.color = hitColor;
+
+        yield return new WaitForSeconds(flashDuration);
+
+        for (int i = 0; i < renderers.Length; i++)
+            renderers[i].material.color = originalColors[i];
     }
 }

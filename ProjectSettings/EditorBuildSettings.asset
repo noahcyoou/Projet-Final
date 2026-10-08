@@ -23,5 +23,11 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_/Scenes/Game over2.unity
     guid: 4a95e3027bc31d747a4debc90641d15d
+  - enabled: 1
+    path: Assets/_/Scenes/Victoire.unity
+    guid: 45c7b0ca700361440b2bdef54fed7e9a
+  - enabled: 1
+    path: Assets/_/Scenes/Game over 3.unity
+    guid: 74aa0d935f4f5df48b397da53980020e
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
