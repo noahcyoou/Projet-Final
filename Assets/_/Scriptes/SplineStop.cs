@@ -3,11 +3,20 @@ using UnityEngine.Splines;
 
 public class StopSplineOnDestroy : MonoBehaviour
 {
-    public GameObject target;            // the object to watch
-    public SplineAnimate splineAnimate;  // the spline movement to stop
+    public GameObject target;             // l'objet à surveiller (Grand ennemis)
+    public SplineAnimate splineAnimate;   // le mouvement sur le spline
+    public IdleAnimation idle;            // le script d'idle à activer
+    public Animator animator;             // optionnel : animation keyframe à jouer
 
     bool hadTarget;
     bool stopped;
+
+    void Awake()
+    {
+        // L'idle et l'Animator restent éteints tant que l'ennemi est vivant
+        if (idle != null) idle.enabled = false;
+        if (animator != null) animator.enabled = false;
+    }
 
     void Start()
     {
@@ -21,11 +30,18 @@ public class StopSplineOnDestroy : MonoBehaviour
     {
         if (stopped || !hadTarget) return;
 
-        // Unity returns true for "== null" once an object has been destroyed
         if (target == null)
         {
-            splineAnimate.Pause();
             stopped = true;
+
+            if (splineAnimate != null)
+            {
+                splineAnimate.Pause();
+                splineAnimate.enabled = false;
+            }
+
+            if (idle != null) idle.enabled = true;
+            if (animator != null) animator.enabled = true;
         }
     }
 }
