@@ -1,0 +1,241 @@
+using System.Collections;
+using UnityEngine;
+using UnityEngine.Splines;
+
+public class EnnemiAlien : MonoBehaviour
+{
+    public int vie = 3;
+
+    [Header("Flash")]
+    public Color hitColor = Color.red;
+    public float flashDuration = 0.15f;
+
+    [Header("Animation")]
+    public Animator animator;          // the Animator on the model child
+    public float hurtPauseTime = 0.4f; // stops the spline movement while hurt (0 = no pause)
+
+    [Header("Death fall")]
+    public float dureeChute = 0.6f;    // time to fall (accelerating)
+    public float angleRebond = 6f;     // small rebound on landing, in degrees (0 = none)
+    public float dureeRebond = 0.3f;
+    public float margeSol = 0.02f;     // small gap kept above the floor
+
+    [Header("Death decomposition")]
+    public GameObject poofPrefab;                              // smoke puff
+    public Color cendreColor = new Color(0.15f, 0.15f, 0.15f); // ash color at the end
+    public float pauseAvantDecomposition = 0.5f;               // time lying still
+    public float dureeDecomposition = 1.5f;                    // time to decompose
+    public float enfoncement = 0f;                             // how far he sinks into the floor at the end
+
+    [Header("Blood")]
+    public GameObject bloodPrefab;
+    public float bloodLifetime = 2f;
+
+    Renderer[] renderers;
+    Color[] originalColors;
+    Coroutine flashRoutine;
+    Coroutine hurtRoutine;
+    SplineAnimate splineAnimate;
+    bool mort;
+
+    void Start()
+    {
+        if (animator == null)
+            animator = GetComponentInChildren<Animator>();
+
+        splineAnimate = GetComponent<SplineAnimate>();
+
+        renderers = GetComponentsInChildren<Renderer>();
+        originalColors = new Color[renderers.Length];
+        for (int i = 0; i < renderers.Length; i++)
+        {
+            originalColors[i] = renderers[i].material.color;
+        }
+    }
+
+    void OnCollisionEnter(Collision collision)
+    {
+        if (mort) return;
+        if (!collision.gameObject.CompareTag("Projectile")) return;
+
+        ContactPoint contact = collision.GetContact(0);
+        Destroy(collision.gameObject);
+        vie--;
+
+        SpawnBlood(contact.point, contact.normal);
+
+        if (vie <= 0)
+        {
+            Mourir();
+        }
+        else
+        {
+            if (flashRoutine != null) StopCoroutine(flashRoutine);
+            flashRoutine = StartCoroutine(Flash());
+
+            if (animator != null) animator.SetTrigger("Hit");
+
+            if (hurtPauseTime > 0f && splineAnimate != null)
+            {
+                if (hurtRoutine != null) StopCoroutine(hurtRoutine);
+                hurtRoutine = StartCoroutine(PauseSpline());
+            }
+        }
+    }
+
+    void SpawnBlood(Vector3 point, Vector3 normal)
+    {
+        if (bloodPrefab == null) return;
+        GameObject blood = Instantiate(bloodPrefab, point, Quaternion.LookRotation(normal));
+        Destroy(blood, bloodLifetime);
+    }
+
+    void Mourir()
+    {
+        mort = true;
+
+        if (flashRoutine != null) StopCoroutine(flashRoutine);
+        if (hurtRoutine != null) StopCoroutine(hurtRoutine);
+
+        for (int i = 0; i < renderers.Length; i++)
+            renderers[i].material.color = originalColors[i];
+
+        if (splineAnimate != null) splineAnimate.Pause();
+
+        Collider col = GetComponent<Collider>();
+        if (col != null) col.enabled = false;
+
+        StartCoroutine(SequenceMort());
+    }
+
+    IEnumerator SequenceMort()
+    {
+        Transform model = animator != null ? animator.transform : transform;
+        if (animator != null) animator.speed = 0f; // freezes the pose
+
+        Vector3 posOrigine = model.localPosition;
+        float correction = CalculerCorrectionSol(model);
+
+        // 1. fall backwards, with easing, without sinking into the floor
+        yield return StartCoroutine(Tombe(model, posOrigine, correction));
+
+        // 2. lie still for a moment
+        yield return new WaitForSeconds(pauseAvantDecomposition);
+
+        // 3. puff of smoke + decomposition
+        if (poofPrefab != null)
+        {
+            GameObject poof = Instantiate(poofPrefab, model.position + Vector3.up * 0.5f, Quaternion.identity);
+            Destroy(poof, 3f);
+        }
+        yield return StartCoroutine(Decomposer(model, posOrigine, correction));
+
+        Destroy(gameObject);
+    }
+
+    // How far the body must be lifted so it lies ON the floor instead of in it
+    float CalculerCorrectionSol(Transform model)
+    {
+        // height of the floor under the enemy
+        float solY = transform.position.y;
+        RaycastHit hit;
+        if (Physics.Raycast(transform.position + Vector3.up, Vector3.down, out hit, 3f, ~0, QueryTriggerInteraction.Ignore))
+            solY = hit.point.y;
+
+        // temporarily put the model in its final lying position and find its lowest point
+        Quaternion rotOrigine = model.localRotation;
+        model.localRotation = rotOrigine * Quaternion.Euler(-90f, 0f, 0f);
+
+        float minY = float.MaxValue;
+        Mesh mesh = new Mesh();
+        foreach (SkinnedMeshRenderer smr in model.GetComponentsInChildren<SkinnedMeshRenderer>())
+        {
+            smr.BakeMesh(mesh);
+            Matrix4x4 m = smr.transform.localToWorldMatrix;
+            foreach (Vector3 v in mesh.vertices)
+            {
+                float y = m.MultiplyPoint3x4(v).y;
+                if (y < minY) minY = y;
+            }
+        }
+        Destroy(mesh);
+
+        model.localRotation = rotOrigine; // back to standing
+
+        if (minY == float.MaxValue) return 0f;
+        return Mathf.Max(0f, solY + margeSol - minY);
+    }
+
+    IEnumerator Tombe(Transform model, Vector3 posOrigine, float correction)
+    {
+        Quaternion debut = model.localRotation;
+        Quaternion fin = debut * Quaternion.Euler(-90f, 0f, 0f); // falls backwards
+
+        // phase 1: accelerating fall (ease in, like gravity)
+        float t = 0f;
+        while (t < 1f)
+        {
+            t += Time.deltaTime / dureeChute;
+            float k = Mathf.Clamp01(t);
+            k = k * k;
+            model.localRotation = Quaternion.Slerp(debut, fin, k);
+            model.localPosition = posOrigine + Vector3.up * (correction * k);
+            yield return null;
+        }
+
+        // phase 2: small rebound on landing
+        t = 0f;
+        while (t < 1f && angleRebond > 0f)
+        {
+            t += Time.deltaTime / dureeRebond;
+            float k = Mathf.Clamp01(t);
+            float r = Mathf.Sin(k * Mathf.PI) * angleRebond * (1f - k);
+            model.localRotation = fin * Quaternion.Euler(r, 0f, 0f);
+            yield return null;
+        }
+
+        model.localRotation = fin;
+        model.localPosition = posOrigine + Vector3.up * correction;
+    }
+
+    IEnumerator Decomposer(Transform model, Vector3 posOrigine, float correction)
+    {
+        Vector3 echelleDepart = model.localScale;
+        float t = 0f;
+        while (t < 1f)
+        {
+            t += Time.deltaTime / dureeDecomposition;
+            float k = Mathf.Clamp01(t);
+            k = k * k * (3f - 2f * k); // smooth in and out
+
+            // turns to ash
+            for (int i = 0; i < renderers.Length; i++)
+                renderers[i].material.color = Color.Lerp(originalColors[i], cendreColor, k);
+
+            // shrinks, and keeps resting on the floor while it shrinks
+            float s = Mathf.Lerp(1f, 0.1f, k);
+            model.localScale = echelleDepart * s;
+            model.localPosition = posOrigine + Vector3.up * (correction * s - enfoncement * k);
+
+            yield return null;
+        }
+    }
+
+    IEnumerator PauseSpline()
+    {
+        splineAnimate.Pause();
+        yield return new WaitForSeconds(hurtPauseTime);
+        if (!mort) splineAnimate.Play();
+    }
+
+    IEnumerator Flash()
+    {
+        foreach (Renderer r in renderers)
+            r.material.color = hitColor;
+
+        yield return new WaitForSeconds(flashDuration);
+
+        for (int i = 0; i < renderers.Length; i++)
+            renderers[i].material.color = originalColors[i];
+    }
+}
