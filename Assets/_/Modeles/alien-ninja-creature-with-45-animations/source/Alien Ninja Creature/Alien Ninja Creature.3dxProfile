@@ -1,0 +1,286 @@
+﻿[BoneMapOption]
+Prefix = 
+
+
+[BoneMap]
+CC_Base_Head = Head
+CC_Base_Hip = Hips
+CC_Base_L_Calf = LeftLeg
+CC_Base_L_Clavicle = LeftShoulder
+CC_Base_L_Foot = LeftFoot
+CC_Base_L_Forearm = LeftForeArm
+CC_Base_L_Hand = LeftHand
+CC_Base_L_Index1 = LeftHandIndex1
+CC_Base_L_Index2 = LeftHandIndex2
+CC_Base_L_Index3 = LeftHandIndex3
+CC_Base_L_Pinky1 = LeftHandPinky1
+CC_Base_L_Pinky2 = LeftHandPinky2
+CC_Base_L_Pinky3 = LeftHandPinky3
+CC_Base_L_Thigh = LeftUpLeg
+CC_Base_L_Thumb1 = LeftHandThumb1
+CC_Base_L_Thumb2 = LeftHandThumb2
+CC_Base_L_Thumb3 = LeftHandThumb3
+CC_Base_L_ToeBase = LeftToeBase
+CC_Base_L_Upperarm = LeftArm
+CC_Base_NeckTwist01 = Neck
+CC_Base_NeckTwist02 = Neck1
+CC_Base_R_Calf = RightLeg
+CC_Base_R_Clavicle = RightShoulder
+CC_Base_R_Foot = RightFoot
+CC_Base_R_Forearm = RightForeArm
+CC_Base_R_Hand = RightHand
+CC_Base_R_Index1 = RightHandIndex1
+CC_Base_R_Index2 = RightHandIndex2
+CC_Base_R_Index3 = RightHandIndex3
+CC_Base_R_Pinky1 = RightHandPinky1
+CC_Base_R_Pinky2 = RightHandPinky2
+CC_Base_R_Pinky3 = RightHandPinky3
+CC_Base_R_Thigh = RightUpLeg
+CC_Base_R_Thumb1 = RightHandThumb1
+CC_Base_R_Thumb2 = RightHandThumb2
+CC_Base_R_Thumb3 = RightHandThumb3
+CC_Base_R_ToeBase = RightToeBase
+CC_Base_R_Upperarm = RightArm
+CC_Base_Spine01 = Spine1
+CC_Base_Spine02 = Spine2
+CC_Base_Waist = Spine
+
+
+[BoneRotate]
+CC_Base_Hip = 0.8329017758,-1.563326464e-006,-5.744553619e-006,0.5534209013,
+CC_Base_Pelvis = -7.153636962e-002,-3.864500968e-007,2.669897867e-006,0.9974380136,
+CC_Base_L_Thigh = 4.551669955e-002,0.3965367377,0.8589172959,-0.3208550811,
+CC_Base_L_Calf = -0.4655716121,3.915167972e-002,-0.422950387,0.7764168978,
+CC_Base_L_Foot = 0.6892678142,-0.1383967102,0.2436790019,0.6681143641,
+CC_Base_L_ToeBaseShareBone = 0.1763820052,2.548709325e-002,-1.967845298e-002,0.9837949872,
+CC_Base_L_ToeBase = 0.1763922572,2.529980056e-002,-1.967938058e-002,0.9837979674,
+CC_Base_L_PinkyToe1 = -0.2389747947,5.816120282e-002,-3.84381339e-002,0.9685199261,
+CC_Base_L_RingToe1 = -0.2826437354,7.538186014e-002,-1.494967658e-002,0.9561415315,
+CC_Base_L_MidToe1 = -0.2171902955,6.319022924e-002,-2.574709477e-003,0.9740784168,
+CC_Base_L_IndexToe1 = -0.2307203263,6.998552382e-002,9.339645505e-003,0.9704550505,
+CC_Base_L_BigToe1 = -6.702119857e-002,2.483721823e-002,6.590140983e-003,0.997420609,
+CC_Base_L_CalfTwist01 = 1.169740813e-006,-8.344647995e-007,-1.60187497e-007,1.,
+CC_Base_L_CalfTwist02 = -3.695495707e-006,5.131458165e-004,4.246908532e-007,0.9999998808,
+CC_Base_L_KneeShareBone = 0.2470011264,-2.077125199e-002,0.224389255,0.9424481392,
+CC_Base_L_ThighTwist01 = -8.635223821e-006,8.195643204e-007,-6.334485079e-005,1.,
+CC_Base_L_ThighTwist02 = -6.35534434e-006,-4.276632353e-006,5.463510024e-005,1.,
+CC_Base_R_Thigh = -4.567668959e-002,0.3966104388,0.8589060307,0.3207713664,
+CC_Base_R_ThighTwist01 = -1.521408649e-005,-2.175569762e-006,8.374452591e-006,1.,
+CC_Base_R_ThighTwist02 = -2.2351756e-007,5.304813385e-006,-2.60770264e-007,1.,
+CC_Base_R_Calf = -0.4647223949,-4.274477437e-002,0.4111764133,0.7830325365,
+CC_Base_R_Foot = 0.6867990494,0.1358363479,-0.2248742878,0.6777072549,
+CC_Base_R_ToeBase = 0.1765977591,-2.530020475e-002,1.969927922e-002,0.9837606549,
+CC_Base_R_PinkyToe1 = -0.2399256229,-8.050104976e-002,4.103583097e-002,0.9665771127,
+CC_Base_R_BigToe1 = -6.732946634e-002,-4.647276178e-002,-1.386204385e-004,0.9966478944,
+CC_Base_R_IndexToe1 = -0.2305602729,-9.232956916e-002,-6.533343811e-003,0.9686456919,
+CC_Base_R_MidToe1 = -0.2175710946,-8.551421762e-002,5.650568753e-003,0.9722747803,
+CC_Base_R_RingToe1 = -0.2829242051,-9.781311452e-002,1.65448375e-002,0.9539982677,
+CC_Base_R_ToeBaseShareBone = 0.1765971929,-2.54898537e-002,1.966951974e-002,0.9837564826,
+CC_Base_R_KneeShareBone = 0.246092841,2.26354599e-002,-0.2177377045,0.9442014098,
+CC_Base_R_CalfTwist01 = -6.958840095e-005,-1.079774847e-005,-1.183524273e-005,1.,
+CC_Base_R_CalfTwist02 = 6.696581841e-005,-4.713441595e-004,1.153721587e-005,0.9999998808,
+CC_Base_Waist = -4.21642419e-003,4.38159168e-006,-3.140366118e-007,0.9999911189,
+CC_Base_Spine01 = -1.611638442e-002,4.40630231e-007,2.271670382e-006,0.9998701215,
+CC_Base_Spine02 = 0.1060628965,-1.178373054e-006,-3.952428074e-007,0.9943594337,
+CC_Base_NeckTwist01 = -0.3318953812,-1.437596893e-005,6.49535059e-006,0.9433161616,
+CC_Base_NeckTwist02 = 9.059906006e-006,-1.45406475e-005,-4.878589266e-007,1.,
+CC_Base_Head = -0.117614314,3.702415779e-005,4.39216393e-007,0.9930593371,
+CC_Base_FacialBone = 0.1087850258,0.6986830235,0.1088055149,0.6986910701,
+CC_Base_JawRoot = -5.0582923e-005,-5.071719352e-005,0.7070909142,0.7071226239,
+CC_Base_Tongue01 = 7.82391794e-007,-1.458795487e-005,5.348957703e-002,0.9985684156,
+CC_Base_Tongue02 = 6.238064998e-007,-1.021185926e-005,7.746626437e-002,0.9969949722,
+CC_Base_Tongue03 = -1.310180323e-006,-1.068397523e-006,1.214593431e-004,1.,
+CC_Base_Teeth02 = 1.,-2.422369562e-006,9.725782729e-005,-7.989458391e-005,
+CC_Base_R_Eye = 0.7071067691,-3.950608061e-006,0.7071067691,3.950608061e-006,
+CC_Base_L_Eye = 0.7071067691,6.61178774e-007,0.7071067691,-6.61178774e-007,
+CC_Base_UpperJaw = 3.646863479e-005,-3.922910037e-005,0.7071099877,0.7071035504,
+CC_Base_Teeth01 = 1.,-1.038797109e-005,-3.404867675e-005,1.091860395e-005,
+CC_Base_L_Clavicle = -0.2743856907,-0.1204187647,-0.7031375766,0.6448327303,
+CC_Base_L_Upperarm = 0.1152145416,-1.182793312e-006,9.449696168e-003,0.9932956696,
+CC_Base_L_Forearm = 1.205796958e-003,-1.664177944e-006,-3.556054726e-004,0.9999992251,
+CC_Base_L_ForearmTwist01 = -7.199646461e-007,7.044224441e-002,-4.744183713e-008,0.9975158572,
+CC_Base_L_ForearmTwist02 = -4.944621196e-006,-0.1408683807,-1.046688112e-006,0.9900283217,
+CC_Base_L_ElbowShareBone = -0.1469055265,6.664521247e-002,2.039820701e-002,0.9866920114,
+CC_Base_L_Hand = -2.028523386e-002,-1.303283352e-004,7.006214932e-003,0.9997696877,
+CC_Base_L_Index1 = 2.242307365e-002,-3.47140478e-003,-1.6163636e-002,0.9996118546,
+CC_Base_L_Index2 = 2.203644719e-003,5.252452567e-003,-4.661980784e-004,0.9999836683,
+CC_Base_L_Index3 = 1.107288408e-003,-3.09289353e-005,-1.536503667e-003,0.9999982119,
+CC_Base_L_Pinky1 = 1.642991789e-002,3.735023201e-004,-1.547352504e-002,0.9997451901,
+CC_Base_L_Pinky2 = -9.062224999e-003,-1.419017673e-003,1.762772627e-005,0.9999579191,
+CC_Base_L_Pinky3 = 1.87784771e-003,1.191313277e-004,-2.690958232e-002,0.9996361136,
+CC_Base_L_Thumb1 = 0.4054282606,-0.1204337552,-6.45487532e-002,0.9038568139,
+CC_Base_L_Thumb2 = -0.1652339697,-1.207067864e-003,4.966940358e-002,0.9850021601,
+CC_Base_L_Thumb3 = -1.206593402e-002,9.749118472e-004,1.32251801e-002,0.9998393059,
+CC_Base_L_UpperarmTwist01 = 8.09098708e-007,-6.359482557e-002,-3.531244204e-007,0.9979758263,
+CC_Base_L_UpperarmTwist02 = -1.763607315e-006,6.359482557e-002,6.871102869e-007,0.9979758263,
+CC_Base_R_Clavicle = -0.2743831575,0.1204222739,0.7031379342,0.6448327899,
+CC_Base_R_Upperarm = 0.1152276844,2.658358653e-006,-9.445069358e-003,0.9932941794,
+CC_Base_R_UpperarmTwist01 = 4.616324532e-007,6.359618902e-002,0.,0.9979757071,
+CC_Base_R_UpperarmTwist02 = -1.547504894e-006,-6.359618902e-002,-4.733225296e-007,0.9979757071,
+CC_Base_R_Forearm = 1.207567868e-003,1.606293949e-006,3.493248369e-004,0.9999991655,
+CC_Base_R_ForearmTwist01 = -4.446196158e-007,-6.352517754e-002,3.435158931e-007,0.997980237,
+CC_Base_R_ForearmTwist02 = -5.082549706e-006,0.1272928268,1.049151479e-006,0.9918651581,
+CC_Base_R_ElbowShareBone = -0.1470986903,-6.023197621e-002,-1.843426377e-002,0.9871141315,
+CC_Base_R_Hand = -2.029245719e-002,1.266877516e-004,-6.999190897e-003,0.9997695684,
+CC_Base_R_Thumb1 = 0.4054329395,0.1204229221,6.455644965e-002,0.9038555622,
+CC_Base_R_Thumb2 = -0.1652455032,1.210157294e-003,-4.968907312e-002,0.9849991798,
+CC_Base_R_Thumb3 = -1.206805743e-002,-9.74801078e-004,-1.322878897e-002,0.9998392463,
+CC_Base_R_Index1 = 2.242301032e-002,3.471452044e-003,1.616366208e-002,0.9996118546,
+CC_Base_R_Index2 = 2.204979071e-003,-5.253024399e-003,4.486734397e-004,0.9999836683,
+CC_Base_R_Index3 = 1.107695862e-003,3.127792661e-005,1.54773402e-003,0.9999982119,
+CC_Base_R_Pinky1 = 1.64122805e-002,-3.740160028e-004,1.548648253e-002,0.9997453094,
+CC_Base_R_Pinky2 = -9.040738456e-003,1.419395208e-003,-2.065018816e-005,0.9999580979,
+CC_Base_R_Pinky3 = 1.874676207e-003,-1.197411766e-004,2.692477405e-002,0.9996356964,
+CC_Base_R_RibsTwist = -9.994896573e-007,0.6366289258,0.7711703181,-9.362420315e-006,
+CC_Base_R_Breast = 0.,0.,-2.242036885e-007,1.,
+CC_Base_L_RibsTwist = 8.959015759e-006,0.6366289258,0.7711703181,1.237512379e-006,
+CC_Base_L_Breast = 0.,0.,0.,1.,
+geometry_0 = -1.997371015e-007,0.,0.,1.,
+
+
+[FloorContact]
+HandBottom = 3.593551636
+HandBack = 5.223548889
+HandMiddle = 0.
+HandFront = 21.22798157
+HandIn = 9.683675766
+HandOut = 5.666702271
+FootBottom = 9.911645889
+FootBack = 6.66757822
+FootMiddle = 10.07254124
+FootFront = 4.336614609
+FootIn = 6.269872665
+FootOut = 10.74165344
+
+
+[Property]
+AnkleHeight = 0.
+AnkleSpacing = 0.
+HipsForward = 0.
+AutoAnkleHeight = true
+AutoAnkleSpacing = true
+RollExtractionMode = false
+
+
+[RootTransform]
+Value = 1.,1.,1.000000238,1.000000238,0.,0.,0.,0.9999999404,0.8329017758,-1.563326464e-006,-5.744553619e-006,0.5534209013,0.,2.158646384e-005,54.0371933,
+
+
+[BoneTypeOfBonesUnderHead]
+CC_Base_FacialBone = Facial
+CC_Base_JawRoot = Facial
+CC_Base_Tongue01 = Facial
+CC_Base_Tongue02 = Facial
+CC_Base_Tongue03 = Facial
+CC_Base_Teeth02 = Facial
+CC_Base_R_Eye = Facial
+CC_Base_L_Eye = Facial
+CC_Base_UpperJaw = Facial
+CC_Base_Teeth01 = Facial
+
+
+[Custom_Bone_Share]
+Bone0 = CC_Base_L_CalfTwist01
+Bone1 = CC_Base_L_CalfTwist02
+Bone2 = CC_Base_L_KneeShareBone
+Bone3 = CC_Base_L_ThighTwist01
+Bone4 = CC_Base_L_ThighTwist02
+Bone5 = CC_Base_R_ThighTwist01
+Bone6 = CC_Base_R_ThighTwist02
+Bone7 = CC_Base_R_KneeShareBone
+Bone8 = CC_Base_R_CalfTwist01
+Bone9 = CC_Base_R_CalfTwist02
+Bone10 = CC_Base_L_ForearmTwist01
+Bone11 = CC_Base_L_ForearmTwist02
+Bone12 = CC_Base_L_ElbowShareBone
+Bone13 = CC_Base_L_UpperarmTwist01
+Bone14 = CC_Base_L_UpperarmTwist02
+Bone15 = CC_Base_R_UpperarmTwist01
+Bone16 = CC_Base_R_UpperarmTwist02
+Bone17 = CC_Base_R_ForearmTwist01
+Bone18 = CC_Base_R_ForearmTwist02
+Bone19 = CC_Base_R_ElbowShareBone
+
+
+[CC_Base_L_CalfTwist01]
+CC_Base_L_Calf = y, false, -1., 0., 1., 0., 0., 0.
+
+
+[CC_Base_L_CalfTwist02]
+CC_Base_L_Calf = y, false, 0.5, 0., 1., 0., 0., 0.
+CC_Base_L_Foot = y, false, 0.5, 0., 0., 0., 0., 0.
+
+
+[CC_Base_L_KneeShareBone]
+CC_Base_L_Calf = y, false, -1., -0.5, 1., 0., 0., 0.
+
+
+[CC_Base_L_ThighTwist01]
+CC_Base_L_Thigh = y, false, -0.5, 0., 1., 0., 0., 0.
+
+
+[CC_Base_L_ThighTwist02]
+CC_Base_L_Thigh = y, false, 0.5, 0., 1., 0., 0., 0.
+
+
+[CC_Base_R_ThighTwist01]
+CC_Base_R_Thigh = y, false, -0.5, 0., 1., 0., 0., 0.
+
+
+[CC_Base_R_ThighTwist02]
+CC_Base_R_Thigh = y, false, 0.5, 0., 1., 0., 0., 0.
+
+
+[CC_Base_R_KneeShareBone]
+CC_Base_R_Calf = y, false, -1., -0.5, 1., 0., 0., 0.
+
+
+[CC_Base_R_CalfTwist01]
+CC_Base_R_Calf = y, false, -1., 0., 1., 0., 0., 0.
+
+
+[CC_Base_R_CalfTwist02]
+CC_Base_R_Calf = y, false, 0.5, 0., 1., 0., 0., 0.
+CC_Base_R_Foot = y, false, 0.5, 0., 0., 0., 0., 0.
+
+
+[CC_Base_L_ForearmTwist01]
+CC_Base_L_Forearm = y, false, -0.5, 0., 1., 0., 0., 0.
+
+
+[CC_Base_L_ForearmTwist02]
+CC_Base_L_Forearm = y, false, 0.5, 0., 1., 0., 0., 0.
+CC_Base_L_Hand = y, false, 0.5, 0., 0., 0., 0., 0.
+
+
+[CC_Base_L_ElbowShareBone]
+CC_Base_L_Forearm = y, false, -1., -0.6000000238, 1., 0., 0., 0.
+
+
+[CC_Base_L_UpperarmTwist01]
+CC_Base_L_Upperarm = y, false, -0.5, 0., 1., 0., 0., 0.
+
+
+[CC_Base_L_UpperarmTwist02]
+CC_Base_L_Upperarm = y, false, 0.5, 0., 1., 0., 0., 0.
+
+
+[CC_Base_R_UpperarmTwist01]
+CC_Base_R_Upperarm = y, false, -0.5, 0., 1., 0., 0., 0.
+
+
+[CC_Base_R_UpperarmTwist02]
+CC_Base_R_Upperarm = y, false, 0.5, 0., 1., 0., 0., 0.
+
+
+[CC_Base_R_ForearmTwist01]
+CC_Base_R_Forearm = y, false, -0.5, 0., 1., 0., 0., 0.
+
+
+[CC_Base_R_ForearmTwist02]
+CC_Base_R_Forearm = y, false, 0.5, 0., 1., 0., 0., 0.
+CC_Base_R_Hand = y, false, 0.5, 0., 0., 0., 0., 0.
+
+
+[CC_Base_R_ElbowShareBone]
+CC_Base_R_Forearm = y, false, -1., -0.6000000238, 1., 0., 0., 0.

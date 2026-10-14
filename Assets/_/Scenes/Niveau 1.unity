@@ -37150,136 +37150,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!137 &5702940610953432806
-SkinnedMeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8293295350706532190}
-  m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 3
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: 43714b68324cc2c409d534d9874f2a2b, type: 2}
-  - {fileID: 2100000, guid: 766fd3ff04aab4745a764d33daac86fa, type: 2}
-  - {fileID: 2100000, guid: 8b25e99361ac31d4e9ae83c46aee69ea, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_MaskInteraction: 0
-  serializedVersion: 2
-  m_Quality: 0
-  m_UpdateWhenOffscreen: 0
-  m_SkinnedMotionVectors: 1
-  m_Mesh: {fileID: 4698152120088058464, guid: 36078ab0369161e49a29d349ae3e0739, type: 3}
-  m_Bones:
-  - {fileID: 8004301876500551449}
-  - {fileID: 6985104766503525519}
-  - {fileID: 2825376601272217035}
-  - {fileID: 6318287815876854983}
-  - {fileID: 1390887482869959411}
-  - {fileID: 5866274541437395766}
-  - {fileID: 4678396056341109464}
-  - {fileID: 2924306535502779427}
-  - {fileID: 1392951713165893604}
-  - {fileID: 876172856838068932}
-  - {fileID: 7773042285170248111}
-  - {fileID: 8409277297117328965}
-  - {fileID: 2679490962159254118}
-  - {fileID: 9076189941631473824}
-  - {fileID: 4665303079326171660}
-  - {fileID: 2538478615049753981}
-  - {fileID: 5367036110267965559}
-  - {fileID: 1606743314825042196}
-  - {fileID: 6663820595323175161}
-  - {fileID: 7652536613560689036}
-  - {fileID: 704348123799055874}
-  - {fileID: 7649234652297114810}
-  - {fileID: 3571857104014731781}
-  - {fileID: 3365769690188259283}
-  - {fileID: 3567050278840161951}
-  - {fileID: 8559467753436178191}
-  - {fileID: 4121258691871066600}
-  - {fileID: 1863233789277127192}
-  - {fileID: 7519318129970467775}
-  - {fileID: 2218511695526195603}
-  - {fileID: 7016065720836367529}
-  - {fileID: 7876995740458914480}
-  - {fileID: 1452973710572265560}
-  - {fileID: 5262621877653718394}
-  - {fileID: 9218780702144758283}
-  - {fileID: 846941752311062932}
-  - {fileID: 8211905350354090816}
-  - {fileID: 8448643062916344176}
-  - {fileID: 3858272368108744786}
-  - {fileID: 8813954997997632333}
-  - {fileID: 3493636801818496773}
-  - {fileID: 5005744315425614513}
-  - {fileID: 4478412629568040343}
-  - {fileID: 6566112232558488898}
-  - {fileID: 6078754661032306093}
-  - {fileID: 5173337150760101419}
-  - {fileID: 5767030522305603152}
-  - {fileID: 2423583548853054408}
-  - {fileID: 4140166495135392354}
-  - {fileID: 2137841950669868486}
-  - {fileID: 6847775979954233354}
-  - {fileID: 2284669320238645432}
-  - {fileID: 6774481248610062247}
-  - {fileID: 4349399660536363674}
-  - {fileID: 228231730449732781}
-  - {fileID: 4066817308884627239}
-  - {fileID: 1215246042077823933}
-  - {fileID: 9145664919751977140}
-  - {fileID: 7089123015162724107}
-  - {fileID: 4512181428553694691}
-  - {fileID: 3388937770584477658}
-  - {fileID: 8712389250744465046}
-  - {fileID: 7295024025150222380}
-  - {fileID: 2283835341991885252}
-  - {fileID: 375444573916580326}
-  - {fileID: 3548697753911771387}
-  - {fileID: 2490406133811198094}
-  - {fileID: 1870332424903918303}
-  m_BlendShapeWeights: []
-  m_RootBone: {fileID: 8004301876500551449}
-  m_AABB:
-    m_Center: {x: -0.000000029802322, y: -0.09214255, z: 0.026248664}
-    m_Extent: {x: 0.52818465, y: 0.88092995, z: 0.22050178}
-  m_DirtyAABB: 0
 --- !u!4 &5767030522305603152
 Transform:
   m_ObjectHideFlags: 0
@@ -37450,21 +37320,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &6502907878650506906
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8293295350706532190}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.52, y: 0, z: -0.09}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 7891954136391063930}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &6505958647129754853
 GameObject:
   m_ObjectHideFlags: 0
@@ -37986,8 +37841,7 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 6502907878650506906}
+  m_Children: []
   m_Father: {fileID: 3787484815817645480}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7905038875102924481
@@ -38150,23 +38004,6 @@ Transform:
   - {fileID: 8448643062916344176}
   m_Father: {fileID: 846941752311062932}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &8293295350706532190
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 6502907878650506906}
-  - component: {fileID: 5702940610953432806}
-  m_Layer: 0
-  m_Name: Armature_Mesh
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
 --- !u!4 &8409277297117328965
 Transform:
   m_ObjectHideFlags: 0
