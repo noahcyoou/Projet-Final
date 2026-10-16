@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.Splines;
+using UnityEngine.AI;
 
 public class EnnemiAlien : MonoBehaviour
 {
@@ -34,9 +35,12 @@ public class EnnemiAlien : MonoBehaviour
     Renderer[] renderers;
     Color[] originalColors;
     Coroutine flashRoutine;
-    Coroutine hurtRoutine;
-    SplineAnimate splineAnimate;
-    bool mort;
+   
+Coroutine hurtRoutine;
+SplineAnimate splineAnimate;
+NavMeshAgent agent;
+bool mort;
+
 
     void Start()
     {
@@ -44,6 +48,7 @@ public class EnnemiAlien : MonoBehaviour
             animator = GetComponentInChildren<Animator>();
 
         splineAnimate = GetComponent<SplineAnimate>();
+        agent = GetComponent<NavMeshAgent>();
 
         renderers = GetComponentsInChildren<Renderer>();
         originalColors = new Color[renderers.Length];
@@ -53,35 +58,45 @@ public class EnnemiAlien : MonoBehaviour
         }
     }
 
-    void OnCollisionEnter(Collision collision)
+      
+
+void OnCollisionEnter(Collision collision)
+{
+    if (mort) return;
+    if (!collision.gameObject.CompareTag("Projectile")) return;
+
+    ContactPoint contact = collision.GetContact(0);
+    Destroy(collision.gameObject);
+    vie--;
+
+    SpawnBlood(contact.point, contact.normal);
+
+    if (vie <= 0)
     {
-        if (mort) return;
-        if (!collision.gameObject.CompareTag("Projectile")) return;
+        Mourir();
+    }
+    else
+    {
+        if (flashRoutine != null)
+            StopCoroutine(flashRoutine);
 
-        ContactPoint contact = collision.GetContact(0);
-        Destroy(collision.gameObject);
-        vie--;
+        flashRoutine = StartCoroutine(Flash());
 
-        SpawnBlood(contact.point, contact.normal);
+        if (animator != null)
+            animator.SetTrigger("Hit");
 
-        if (vie <= 0)
+        if (hurtPauseTime > 0f &&
+            (splineAnimate != null || agent != null))
         {
-            Mourir();
-        }
-        else
-        {
-            if (flashRoutine != null) StopCoroutine(flashRoutine);
-            flashRoutine = StartCoroutine(Flash());
+            if (hurtRoutine != null)
+                StopCoroutine(hurtRoutine);
 
-            if (animator != null) animator.SetTrigger("Hit");
-
-            if (hurtPauseTime > 0f && splineAnimate != null)
-            {
-                if (hurtRoutine != null) StopCoroutine(hurtRoutine);
-                hurtRoutine = StartCoroutine(PauseSpline());
-            }
+            hurtRoutine = StartCoroutine(PauseSpline());
         }
     }
+}
+
+
 
     void SpawnBlood(Vector3 point, Vector3 normal)
     {
@@ -101,6 +116,7 @@ public class EnnemiAlien : MonoBehaviour
             renderers[i].material.color = originalColors[i];
 
         if (splineAnimate != null) splineAnimate.Pause();
+        if (agent != null) agent.enabled = false;
 
         Collider col = GetComponent<Collider>();
         if (col != null) col.enabled = false;
@@ -221,11 +237,26 @@ public class EnnemiAlien : MonoBehaviour
         }
     }
 
+
+
     IEnumerator PauseSpline()
     {
-        splineAnimate.Pause();
+        if (splineAnimate != null)
+            splineAnimate.Pause();
+
+        if (agent != null)
+            agent.isStopped = true;
+
         yield return new WaitForSeconds(hurtPauseTime);
-        if (!mort) splineAnimate.Play();
+
+        if (!mort)
+        {
+            if (splineAnimate != null)
+                splineAnimate.Play();
+
+            if (agent != null)
+                agent.isStopped = false;
+        }
     }
 
     IEnumerator Flash()
@@ -239,3 +270,5 @@ public class EnnemiAlien : MonoBehaviour
             renderers[i].material.color = originalColors[i];
     }
 }
+
+
