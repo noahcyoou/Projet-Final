@@ -14385,7 +14385,15 @@ MonoBehaviour:
   flashDuration: 0.15
   animator: {fileID: 0}
   hurtPauseTime: 0.4
-  deathDelay: 2
+  dureeChute: 0.6
+  angleRebond: 6
+  dureeRebond: 0.3
+  margeSol: 0.02
+  poofPrefab: {fileID: 0}
+  cendreColor: {r: 0.15, g: 0.15, b: 0.15, a: 1}
+  pauseAvantDecomposition: 0.5
+  dureeDecomposition: 1.5
+  enfoncement: 0
   bloodPrefab: {fileID: 2984863361644173244, guid: 92a5ac2e14b35644da57c2e54d9071b6, type: 3}
   bloodLifetime: 2
 --- !u!54 &1061803419
