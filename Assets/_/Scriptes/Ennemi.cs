@@ -12,16 +12,19 @@ public class Ennemi : MonoBehaviour
     Coroutine flashRoutine;
 
     void Start()
+{
+    var liste = new System.Collections.Generic.List<Renderer>();
+    foreach (Renderer r in GetComponentsInChildren<Renderer>())
     {
-        // includes the renderers on child objects
-        renderers = GetComponentsInChildren<Renderer>();
-        originalColors = new Color[renderers.Length];
-
-        for (int i = 0; i < renderers.Length; i++)
-        {
-            originalColors[i] = renderers[i].material.color;
-        }
+        if (r.material.HasProperty("_Color") || r.material.HasProperty("_BaseColor"))
+            liste.Add(r);
     }
+    renderers = liste.ToArray();
+
+    originalColors = new Color[renderers.Length];
+    for (int i = 0; i < renderers.Length; i++)
+        originalColors[i] = renderers[i].material.color;
+}
 
     void OnCollisionEnter(Collision collision)
     {

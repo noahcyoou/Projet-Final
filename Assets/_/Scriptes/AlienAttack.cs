@@ -35,6 +35,16 @@ public class AlienAttack : MonoBehaviour
     bool engage;
     bool aParamAttack;
 
+    float prochainLog;
+void Log(string msg)
+{
+    if (Time.time < prochainLog) return;
+    prochainLog = Time.time + 1f;
+    Debug.Log("[AlienAttack] " + msg);
+}
+    
+    
+    
     void Start()
     {
         agent = GetComponent<NavMeshAgent>();
@@ -71,63 +81,73 @@ public class AlienAttack : MonoBehaviour
         return null;
     }
 
-    void Update()
+   void Update()
+{
+    if (joueur == null) { Log("Joueur is EMPTY: drag PlayerArmature into the field."); return; }
+    if (!agent.enabled) { Log("Nav Mesh Agent is disabled."); return; }
+    if (!agent.isOnNavMesh) { Log("Alien is NOT on the NavMesh: move him onto the blue area."); return; }
+    if (ennemi != null && ennemi.EstMort) return;
+    if (ennemi != null && ennemi.EstEtourdi) return;
+
+    Vector3 delta = joueur.position - transform.position;
+    delta.y = 0f;
+    float dist = delta.magnitude;
+
+    Log("distance to player = " + dist.ToString("F1") + " (portee = " + portee + ")");
+
+    if (attaqueEnCours)
     {
-        if (joueur == null || !agent.enabled || !agent.isOnNavMesh) return;
-        if (ennemi != null && (ennemi.EstMort || ennemi.EstEtourdi)) return;
-
-        Vector3 delta = joueur.position - transform.position;
-        delta.y = 0f;
-        float dist = delta.magnitude;
-
-        if (attaqueEnCours)
-        {
-            Regarder(delta);
-            return;
-        }
-
-        if (dist <= portee)
-        {
-            // close enough: stand still and attack when ready
-            SeEngager();
-            agent.isStopped = true;
-            Regarder(delta);
-
-            if (Time.time >= prochaineAttaque)
-                routine = StartCoroutine(Attaquer());
-        }
-        else if (rayonDetection > 0f && dist <= rayonDetection)
-        {
-            // the player is detected: run toward him
-            SeEngager();
-            agent.isStopped = false;
-            agent.SetDestination(joueur.position);
-        }
-        else if (engage)
-        {
-            SeDesengager();
-        }
+        Regarder(delta);
+        return;
     }
 
-    IEnumerator Attaquer()
+    if (dist <= portee)
     {
-        attaqueEnCours = true;
-        prochaineAttaque = Time.time + dureeAttaque + cooldown;
+        SeEngager();
+        agent.isStopped = true;
+        Regarder(delta);
 
-        if (animator != null && aParamAttack)
-            animator.SetTrigger("Attack");
-
-        yield return new WaitForSeconds(delaiImpact);
-
-        // the hit only lands if the player is still close
-        Vector3 delta = joueur.position - transform.position;
-        delta.y = 0f;
-        if (delta.magnitude <= portee + margeImpact)
-            surImpact.Invoke();
-
-        yield return new WaitForSeconds(Mathf.Max(0f, dureeAttaque - delaiImpact));
-        attaqueEnCours = false;
+        if (Time.time >= prochaineAttaque)
+            routine = StartCoroutine(Attaquer());
     }
+    else if (rayonDetection > 0f && dist <= rayonDetection)
+    {
+        SeEngager();
+        agent.isStopped = false;
+        agent.SetDestination(joueur.position);
+    }
+    else if (engage)
+    {
+        SeDesengager();
+    }
+}
+
+ IEnumerator Attaquer()
+{
+    Debug.Log("[AlienAttack] ATTACK started");
+    attaqueEnCours = true;
+    prochaineAttaque = Time.time + dureeAttaque + cooldown;
+
+    if (animator != null && aParamAttack)
+        animator.SetTrigger("Attack");
+
+    yield return new WaitForSeconds(delaiImpact);
+
+    Vector3 delta = joueur.position - transform.position;
+    delta.y = 0f;
+    if (delta.magnitude <= portee + margeImpact)
+    {
+        Debug.Log("[AlienAttack] HIT applied");
+        surImpact.Invoke();
+    }
+    else
+    {
+        Debug.Log("[AlienAttack] player moved away, no hit");
+    }
+
+    yield return new WaitForSeconds(Mathf.Max(0f, dureeAttaque - delaiImpact));
+    attaqueEnCours = false;
+}
 
     // called by EnnemiAlien when he is hurt or dead
     public void Interrompre()
