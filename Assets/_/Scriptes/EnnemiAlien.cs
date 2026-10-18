@@ -13,7 +13,7 @@ public class EnnemiAlien : MonoBehaviour
 
     [Header("Animation")]
     public Animator animator;          // the Animator on the model child
-    public float hurtPauseTime = 0.4f; // stops the spline movement while hurt (0 = no pause)
+    public float hurtPauseTime = 0.4f; // stops moving while hurt (0 = no pause)
 
     [Header("Death fall")]
     public float dureeChute = 0.6f;    // time to fall (accelerating)
@@ -26,21 +26,25 @@ public class EnnemiAlien : MonoBehaviour
     public Color cendreColor = new Color(0.15f, 0.15f, 0.15f); // ash color at the end
     public float pauseAvantDecomposition = 0.5f;               // time lying still
     public float dureeDecomposition = 1.5f;                    // time to decompose
-    public float enfoncement = 0f;                             // how far he sinks into the floor at the end
+    public float enfoncement = 0f;                             // how far he sinks into the floor
 
     [Header("Blood")]
     public GameObject bloodPrefab;
     public float bloodLifetime = 2f;
 
+    public bool EstMort { get { return mort; } }
+    public bool EstEtourdi { get; private set; }
+
     Renderer[] renderers;
     Color[] originalColors;
     Coroutine flashRoutine;
-   
-Coroutine hurtRoutine;
-SplineAnimate splineAnimate;
-NavMeshAgent agent;
-bool mort;
-
+    Coroutine hurtRoutine;
+    SplineAnimate splineAnimate;
+    NavMeshAgent agent;
+    AlienAttack attaque;
+    AlienWander errance;
+    bool aParamHit;
+    bool mort;
 
     void Start()
     {
@@ -49,6 +53,16 @@ bool mort;
 
         splineAnimate = GetComponent<SplineAnimate>();
         agent = GetComponent<NavMeshAgent>();
+        attaque = GetComponent<AlienAttack>();
+        errance = GetComponent<AlienWander>();
+
+        if (animator != null)
+        {
+            foreach (AnimatorControllerParameter p in animator.parameters)
+            {
+                if (p.name == "Hit") aParamHit = true;
+            }
+        }
 
         renderers = GetComponentsInChildren<Renderer>();
         originalColors = new Color[renderers.Length];
@@ -58,45 +72,37 @@ bool mort;
         }
     }
 
-      
-
-void OnCollisionEnter(Collision collision)
-{
-    if (mort) return;
-    if (!collision.gameObject.CompareTag("Projectile")) return;
-
-    ContactPoint contact = collision.GetContact(0);
-    Destroy(collision.gameObject);
-    vie--;
-
-    SpawnBlood(contact.point, contact.normal);
-
-    if (vie <= 0)
+    void OnCollisionEnter(Collision collision)
     {
-        Mourir();
-    }
-    else
-    {
-        if (flashRoutine != null)
-            StopCoroutine(flashRoutine);
+        if (mort) return;
+        if (!collision.gameObject.CompareTag("Projectile")) return;
 
+        ContactPoint contact = collision.GetContact(0);
+        Destroy(collision.gameObject);
+        vie--;
+
+        SpawnBlood(contact.point, contact.normal);
+
+        if (vie <= 0)
+        {
+            Mourir();
+            return;
+        }
+
+        if (flashRoutine != null) StopCoroutine(flashRoutine);
         flashRoutine = StartCoroutine(Flash());
 
-        if (animator != null)
-            animator.SetTrigger("Hit");
+        // being hurt cancels an attack in progress
+        if (attaque != null) attaque.Interrompre();
 
-        if (hurtPauseTime > 0f &&
-            (splineAnimate != null || agent != null))
+        if (animator != null && aParamHit) animator.SetTrigger("Hit");
+
+        if (hurtPauseTime > 0f && (splineAnimate != null || agent != null))
         {
-            if (hurtRoutine != null)
-                StopCoroutine(hurtRoutine);
-
-            hurtRoutine = StartCoroutine(PauseSpline());
+            if (hurtRoutine != null) StopCoroutine(hurtRoutine);
+            hurtRoutine = StartCoroutine(PauseMouvement());
         }
     }
-}
-
-
 
     void SpawnBlood(Vector3 point, Vector3 normal)
     {
@@ -115,6 +121,12 @@ void OnCollisionEnter(Collision collision)
         for (int i = 0; i < renderers.Length; i++)
             renderers[i].material.color = originalColors[i];
 
+        if (attaque != null)
+        {
+            attaque.Interrompre();
+            attaque.enabled = false;
+        }
+        if (errance != null) errance.enabled = false;
         if (splineAnimate != null) splineAnimate.Pause();
         if (agent != null) agent.enabled = false;
 
@@ -152,13 +164,11 @@ void OnCollisionEnter(Collision collision)
     // How far the body must be lifted so it lies ON the floor instead of in it
     float CalculerCorrectionSol(Transform model)
     {
-        // height of the floor under the enemy
         float solY = transform.position.y;
         RaycastHit hit;
         if (Physics.Raycast(transform.position + Vector3.up, Vector3.down, out hit, 3f, ~0, QueryTriggerInteraction.Ignore))
             solY = hit.point.y;
 
-        // temporarily put the model in its final lying position and find its lowest point
         Quaternion rotOrigine = model.localRotation;
         model.localRotation = rotOrigine * Quaternion.Euler(-90f, 0f, 0f);
 
@@ -187,7 +197,7 @@ void OnCollisionEnter(Collision collision)
         Quaternion debut = model.localRotation;
         Quaternion fin = debut * Quaternion.Euler(-90f, 0f, 0f); // falls backwards
 
-        // phase 1: accelerating fall (ease in, like gravity)
+        // accelerating fall (ease in, like gravity)
         float t = 0f;
         while (t < 1f)
         {
@@ -199,7 +209,7 @@ void OnCollisionEnter(Collision collision)
             yield return null;
         }
 
-        // phase 2: small rebound on landing
+        // small rebound on landing
         t = 0f;
         while (t < 1f && angleRebond > 0f)
         {
@@ -224,11 +234,9 @@ void OnCollisionEnter(Collision collision)
             float k = Mathf.Clamp01(t);
             k = k * k * (3f - 2f * k); // smooth in and out
 
-            // turns to ash
             for (int i = 0; i < renderers.Length; i++)
                 renderers[i].material.color = Color.Lerp(originalColors[i], cendreColor, k);
 
-            // shrinks, and keeps resting on the floor while it shrinks
             float s = Mathf.Lerp(1f, 0.1f, k);
             model.localScale = echelleDepart * s;
             model.localPosition = posOrigine + Vector3.up * (correction * s - enfoncement * k);
@@ -237,25 +245,19 @@ void OnCollisionEnter(Collision collision)
         }
     }
 
-
-
-    IEnumerator PauseSpline()
+    IEnumerator PauseMouvement()
     {
-        if (splineAnimate != null)
-            splineAnimate.Pause();
-
-        if (agent != null)
-            agent.isStopped = true;
+        EstEtourdi = true;
+        if (splineAnimate != null) splineAnimate.Pause();
+        if (agent != null && agent.enabled) agent.isStopped = true;
 
         yield return new WaitForSeconds(hurtPauseTime);
 
+        EstEtourdi = false;
         if (!mort)
         {
-            if (splineAnimate != null)
-                splineAnimate.Play();
-
-            if (agent != null)
-                agent.isStopped = false;
+            if (splineAnimate != null) splineAnimate.Play();
+            if (agent != null && agent.enabled) agent.isStopped = false;
         }
     }
 
@@ -270,5 +272,3 @@ void OnCollisionEnter(Collision collision)
             renderers[i].material.color = originalColors[i];
     }
 }
-
-

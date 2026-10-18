@@ -1,95 +1,90 @@
-
 using UnityEngine;
 using UnityEngine.AI;
 
+[RequireComponent(typeof(NavMeshAgent))]
 public class AlienWander : MonoBehaviour
 {
     [Header("Movement")]
-    public float wanderRadius = 8f;
-    public float waitTime = 2f;
+    public float wanderRadius = 8f;   // how far from his start point he can wander
+    public float waitTime = 2f;       // pause at each destination
 
     [Header("Animation")]
     public Animator animator;
 
-    private NavMeshAgent agent;
-    private float waitTimer;
+    [HideInInspector] public bool suspendu; // set by AlienAttack while chasing or attacking
+
+    NavMeshAgent agent;
+    Vector3 startPosition;
+    float waitTimer;
+    bool hasSpeedParam;
 
     void Start()
     {
-        // Get the NavMeshAgent on the alien.
         agent = GetComponent<NavMeshAgent>();
 
-        // Find the Animator on the alien or one of its children.
         if (animator == null)
-        {
             animator = GetComponentInChildren<Animator>();
-        }
 
-        // Check that the alien has a NavMeshAgent.
-        if (agent == null)
+        if (animator != null)
         {
-            Debug.LogError("No NavMeshAgent found on the alien!");
-            enabled = false;
-            return;
+            foreach (AnimatorControllerParameter p in animator.parameters)
+            {
+                if (p.name == "Speed" && p.type == AnimatorControllerParameterType.Float)
+                    hasSpeedParam = true;
+            }
         }
 
-        // Check that an Animator was found.
-        if (animator == null)
-        {
-            Debug.LogError("No Animator found on the alien or its children!");
-        }
-
-        // Choose the first destination.
+        startPosition = transform.position;
         ChooseDestination();
     }
 
     void Update()
     {
-        // Stop if the agent cannot move.
-        if (agent == null || !agent.enabled || !agent.isOnNavMesh)
-            return;
+        if (!agent.enabled || !agent.isOnNavMesh) return;
 
-        // Update the walking animation using movement speed.
-        if (animator != null)
-        {
-            float speed = agent.velocity.magnitude;
-            animator.SetFloat("Speed", speed);
-        }
+        if (hasSpeedParam)
+            animator.SetFloat("Speed", agent.velocity.magnitude, 0.1f, Time.deltaTime);
 
-        // Wait until the alien reaches its destination.
-        if (!agent.pathPending &&
-            agent.remainingDistance <= agent.stoppingDistance)
+        if (suspendu || agent.isStopped) return;
+
+        if (!agent.pathPending && agent.remainingDistance <= agent.stoppingDistance + 0.1f)
         {
             waitTimer += Time.deltaTime;
-
-            // Choose another destination after waiting.
             if (waitTimer >= waitTime)
             {
-                ChooseDestination();
                 waitTimer = 0f;
+                ChooseDestination();
             }
         }
     }
 
+    // called by AlienAttack when the player is gone
+    public void Reprendre()
+    {
+        suspendu = false;
+        waitTimer = 0f;
+        ChooseDestination();
+    }
+
     void ChooseDestination()
     {
-        if (agent == null || !agent.enabled || !agent.isOnNavMesh)
-            return;
+        if (!agent.enabled || !agent.isOnNavMesh) return;
 
-        // Pick a random point near the alien.
-        Vector3 randomDirection =
-            Random.insideUnitSphere * wanderRadius;
-
-        randomDirection += transform.position;
-
-        // Find a walkable point on the NavMesh.
-        if (NavMesh.SamplePosition(
-            randomDirection,
-            out NavMeshHit hit,
-            wanderRadius,
-            NavMesh.AllAreas))
+        for (int i = 0; i < 10; i++)
         {
-            agent.SetDestination(hit.position);
+            Vector2 circle = Random.insideUnitCircle * wanderRadius;
+            Vector3 point = startPosition + new Vector3(circle.x, 0f, circle.y);
+
+            if (NavMesh.SamplePosition(point, out NavMeshHit hit, 2f, NavMesh.AllAreas))
+            {
+                NavMeshPath path = new NavMeshPath();
+                if (agent.CalculatePath(hit.position, path) &&
+                    path.status == NavMeshPathStatus.PathComplete)
+                {
+                    agent.SetPath(path);
+                    return;
+                }
+            }
         }
     }
 }
