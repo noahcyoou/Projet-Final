@@ -10,6 +10,7 @@ https://www.fab.com/listings/c857a3c1-5be5-4d37-a34f-2158e7da6763
 
 environnement:
 https://assetstore.unity.com/packages/3d/environments/sci-fi/modular-sci-fi-corridor-142811
+https://assetstore.unity.com/packages/3d/environments/3d-scifi-kit-starter-kit-92152
 ---
 ### Textures :
 ---
