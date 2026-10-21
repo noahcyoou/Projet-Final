@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class Ennemi : MonoBehaviour
@@ -12,19 +13,23 @@ public class Ennemi : MonoBehaviour
     Coroutine flashRoutine;
 
     void Start()
-{
-    var liste = new System.Collections.Generic.List<Renderer>();
-    foreach (Renderer r in GetComponentsInChildren<Renderer>())
     {
-        if (r.material.HasProperty("_Color") || r.material.HasProperty("_BaseColor"))
-            liste.Add(r);
-    }
-    renderers = liste.ToArray();
+        // only renderers that have a color (avoids errors on shader graphs such as Trigger Zone)
+        List<Renderer> liste = new List<Renderer>();
+        foreach (Renderer r in GetComponentsInChildren<Renderer>())
+        {
+            Material m = r.sharedMaterial;
+            if (m != null && (m.HasProperty("_BaseColor") || m.HasProperty("_Color")))
+                liste.Add(r);
+        }
+        renderers = liste.ToArray();
 
-    originalColors = new Color[renderers.Length];
-    for (int i = 0; i < renderers.Length; i++)
-        originalColors[i] = renderers[i].material.color;
-}
+        originalColors = new Color[renderers.Length];
+        for (int i = 0; i < renderers.Length; i++)
+        {
+            originalColors[i] = renderers[i].material.color;
+        }
+    }
 
     void OnCollisionEnter(Collision collision)
     {

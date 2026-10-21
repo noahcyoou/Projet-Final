@@ -10,20 +10,23 @@ public class AlienAttack : MonoBehaviour
     public Transform joueur;              // drag PlayerArmature here, or leave empty to find the tag Player
 
     [Header("Detection")]
-    public float rayonDetection = 8f;     // starts chasing inside this distance (0 = never chases)
-    public float portee = 2f;             // attacks when closer than this
+    public float rayonDetection = 0f;     // chases inside this distance (0 = never chases, only wanders)
+    public float portee = 3.5f;           // attacks when closer than this
     public float vitessePoursuite = 3.5f;
     public float vitesseRotation = 360f;  // degrees per second when turning to face the player
 
     [Header("Attack")]
-    public float delaiImpact = 0.4f;      // seconds from the start of the animation to the hit
-    public float dureeAttaque = 1f;       // total length of the attack animation
+    public float delaiImpact = 0.6f;      // seconds from the start of the animation to the hit
+    public float dureeAttaque = 1.7f;     // total length of the attack animation
     public float cooldown = 1.5f;         // wait before the next attack
     public float margeImpact = 0.5f;      // extra distance allowed when the hit lands
-    public UnityEvent surImpact;          // wire this to the player's Health damage method
+    public UnityEvent surImpact;          // wired to the player's Health.Remove
 
     [Header("Animation")]
     public Animator animator;
+
+    [Header("Debug")]
+    public bool debugLogs = false;        // tick to see messages in the Console
 
     NavMeshAgent agent;
     AlienWander errance;
@@ -31,20 +34,12 @@ public class AlienAttack : MonoBehaviour
     Coroutine routine;
     float vitesseMarche;
     float prochaineAttaque;
+    float prochainCalcul;
+    float prochainLog;
     bool attaqueEnCours;
     bool engage;
     bool aParamAttack;
 
-    float prochainLog;
-void Log(string msg)
-{
-    if (Time.time < prochainLog) return;
-    prochainLog = Time.time + 1f;
-    Debug.Log("[AlienAttack] " + msg);
-}
-    
-    
-    
     void Start()
     {
         agent = GetComponent<NavMeshAgent>();
@@ -77,77 +72,92 @@ void Log(string msg)
         }
         catch (UnityException) { }
 
-        Debug.LogWarning("AlienAttack: no player found. Drag the player into the Joueur field.");
+        Debug.LogWarning("AlienAttack: no player found. Drag PlayerArmature into the Joueur field.");
         return null;
     }
 
-   void Update()
-{
-    if (joueur == null) { Log("Joueur is EMPTY: drag PlayerArmature into the field."); return; }
-    if (!agent.enabled) { Log("Nav Mesh Agent is disabled."); return; }
-    if (!agent.isOnNavMesh) { Log("Alien is NOT on the NavMesh: move him onto the blue area."); return; }
-    if (ennemi != null && ennemi.EstMort) return;
-    if (ennemi != null && ennemi.EstEtourdi) return;
-
-    Vector3 delta = joueur.position - transform.position;
-    delta.y = 0f;
-    float dist = delta.magnitude;
-
-    Log("distance to player = " + dist.ToString("F1") + " (portee = " + portee + ")");
-
-    if (attaqueEnCours)
+    void Log(string msg)
     {
-        Regarder(delta);
-        return;
+        if (!debugLogs || Time.time < prochainLog) return;
+        prochainLog = Time.time + 1f;
+        Debug.Log("[AlienAttack] " + msg);
     }
 
-    if (dist <= portee)
+    void Update()
     {
-        SeEngager();
-        agent.isStopped = true;
-        Regarder(delta);
+        if (joueur == null) { Log("Joueur is empty."); return; }
+        if (!agent.enabled) { Log("Nav Mesh Agent is disabled."); return; }
+        if (!agent.isOnNavMesh) { Log("Alien is not on the NavMesh."); return; }
+        if (ennemi != null && (ennemi.EstMort || ennemi.EstEtourdi)) return;
 
-        if (Time.time >= prochaineAttaque)
-            routine = StartCoroutine(Attaquer());
+        Vector3 delta = joueur.position - transform.position;
+        delta.y = 0f;
+        float dist = delta.magnitude;
+
+        Log("distance to player = " + dist.ToString("F1") + " (portee = " + portee + ")");
+
+        if (attaqueEnCours)
+        {
+            Regarder(delta);
+            return;
+        }
+
+        if (dist <= portee)
+        {
+            // close enough: stand still and attack when ready
+            SeEngager();
+            agent.isStopped = true;
+            Regarder(delta);
+
+            if (Time.time >= prochaineAttaque)
+                routine = StartCoroutine(Attaquer());
+        }
+        else if (rayonDetection > 0f && dist <= rayonDetection)
+        {
+            // the player is detected: walk toward him (path updated 4 times a second)
+            SeEngager();
+            agent.isStopped = false;
+
+            if (Time.time >= prochainCalcul)
+            {
+                agent.SetDestination(joueur.position);
+                prochainCalcul = Time.time + 0.25f;
+            }
+        }
+        else if (engage)
+        {
+            SeDesengager();
+        }
     }
-    else if (rayonDetection > 0f && dist <= rayonDetection)
+
+    IEnumerator Attaquer()
     {
-        SeEngager();
-        agent.isStopped = false;
-        agent.SetDestination(joueur.position);
+        if (debugLogs) Debug.Log("[AlienAttack] attack started");
+
+        attaqueEnCours = true;
+        prochaineAttaque = Time.time + dureeAttaque + cooldown;
+
+        if (animator != null && aParamAttack)
+            animator.SetTrigger("Attack");
+
+        yield return new WaitForSeconds(delaiImpact);
+
+        // the hit only lands if the player is still close
+        Vector3 delta = joueur.position - transform.position;
+        delta.y = 0f;
+        if (delta.magnitude <= portee + margeImpact)
+        {
+            if (debugLogs) Debug.Log("[AlienAttack] hit applied");
+            surImpact.Invoke();
+        }
+        else if (debugLogs)
+        {
+            Debug.Log("[AlienAttack] player moved away, no hit");
+        }
+
+        yield return new WaitForSeconds(Mathf.Max(0f, dureeAttaque - delaiImpact));
+        attaqueEnCours = false;
     }
-    else if (engage)
-    {
-        SeDesengager();
-    }
-}
-
- IEnumerator Attaquer()
-{
-    Debug.Log("[AlienAttack] ATTACK started");
-    attaqueEnCours = true;
-    prochaineAttaque = Time.time + dureeAttaque + cooldown;
-
-    if (animator != null && aParamAttack)
-        animator.SetTrigger("Attack");
-
-    yield return new WaitForSeconds(delaiImpact);
-
-    Vector3 delta = joueur.position - transform.position;
-    delta.y = 0f;
-    if (delta.magnitude <= portee + margeImpact)
-    {
-        Debug.Log("[AlienAttack] HIT applied");
-        surImpact.Invoke();
-    }
-    else
-    {
-        Debug.Log("[AlienAttack] player moved away, no hit");
-    }
-
-    yield return new WaitForSeconds(Mathf.Max(0f, dureeAttaque - delaiImpact));
-    attaqueEnCours = false;
-}
 
     // called by EnnemiAlien when he is hurt or dead
     public void Interrompre()

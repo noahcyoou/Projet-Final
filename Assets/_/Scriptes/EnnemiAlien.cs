@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Splines;
 using UnityEngine.AI;
@@ -32,6 +33,9 @@ public class EnnemiAlien : MonoBehaviour
     public GameObject bloodPrefab;
     public float bloodLifetime = 2f;
 
+    [Header("Debug")]
+    public bool debugLogs = true;      // untick once the loot works
+
     public bool EstMort { get { return mort; } }
     public bool EstEtourdi { get; private set; }
 
@@ -43,6 +47,7 @@ public class EnnemiAlien : MonoBehaviour
     NavMeshAgent agent;
     AlienAttack attaque;
     AlienWander errance;
+    AlienLoot loot;
     bool aParamHit;
     bool mort;
 
@@ -55,6 +60,7 @@ public class EnnemiAlien : MonoBehaviour
         agent = GetComponent<NavMeshAgent>();
         attaque = GetComponent<AlienAttack>();
         errance = GetComponent<AlienWander>();
+        loot = GetComponent<AlienLoot>();
 
         if (animator != null)
         {
@@ -64,7 +70,17 @@ public class EnnemiAlien : MonoBehaviour
             }
         }
 
-        renderers = GetComponentsInChildren<Renderer>();
+        // only renderers that have a color (avoids errors on shader graphs such as Trigger Zone)
+        List<Renderer> liste = new List<Renderer>();
+        foreach (Renderer r in GetComponentsInChildren<Renderer>())
+        {
+            if (r is ParticleSystemRenderer) continue;
+            Material m = r.sharedMaterial;
+            if (m != null && (m.HasProperty("_BaseColor") || m.HasProperty("_Color")))
+                liste.Add(r);
+        }
+        renderers = liste.ToArray();
+
         originalColors = new Color[renderers.Length];
         for (int i = 0; i < renderers.Length; i++)
         {
@@ -130,8 +146,9 @@ public class EnnemiAlien : MonoBehaviour
         if (splineAnimate != null) splineAnimate.Pause();
         if (agent != null) agent.enabled = false;
 
-        Collider col = GetComponent<Collider>();
-        if (col != null) col.enabled = false;
+        // turns off every collider (including a touch-damage zone on a child)
+        foreach (Collider c in GetComponentsInChildren<Collider>())
+            c.enabled = false;
 
         StartCoroutine(SequenceMort());
     }
@@ -150,12 +167,17 @@ public class EnnemiAlien : MonoBehaviour
         // 2. lie still for a moment
         yield return new WaitForSeconds(pauseAvantDecomposition);
 
-        // 3. puff of smoke + decomposition
+        // 3. puff of smoke, then the item drops
         if (poofPrefab != null)
         {
             GameObject poof = Instantiate(poofPrefab, model.position + Vector3.up * 0.5f, Quaternion.identity);
             Destroy(poof, 3f);
         }
+
+        if (debugLogs) Debug.Log("[Ennemi] " + name + ": drop moment reached, AlienLoot found = " + (loot != null));
+        if (loot != null) loot.Dropper();
+
+        // 4. decomposition
         yield return StartCoroutine(Decomposer(model, posOrigine, correction));
 
         Destroy(gameObject);

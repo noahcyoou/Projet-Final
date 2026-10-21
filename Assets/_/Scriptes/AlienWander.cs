@@ -5,13 +5,13 @@ using UnityEngine.AI;
 public class AlienWander : MonoBehaviour
 {
     [Header("Movement")]
-    public float wanderRadius = 8f;   // how far from his start point he can wander
+    public float wanderRadius = 6f;   // how far from his start point he can wander
     public float waitTime = 2f;       // pause at each destination
 
     [Header("Animation")]
     public Animator animator;
 
-    [HideInInspector] public bool suspendu; // set by AlienAttack while chasing or attacking
+    [HideInInspector] public bool suspendu; // set by AlienAttack while it takes over
 
     NavMeshAgent agent;
     Vector3 startPosition;
@@ -35,6 +35,10 @@ public class AlienWander : MonoBehaviour
         }
 
         startPosition = transform.position;
+
+        if (!agent.isOnNavMesh)
+            Debug.LogWarning(name + " is NOT on the NavMesh. Tick NavMesh Surface, bake it, and move him onto the blue area.");
+
         ChooseDestination();
     }
 
@@ -86,5 +90,7 @@ public class AlienWander : MonoBehaviour
                 }
             }
         }
+
+        Debug.LogWarning(name + ": no reachable destination found within the wander radius.");
     }
 }
