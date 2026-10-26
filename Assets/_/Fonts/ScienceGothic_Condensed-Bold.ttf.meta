@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 9407637e423b4ba4da2607cf18002b13
+guid: 7c50da7ca37981e4bb171f294e16593f
 TrueTypeFontImporter:
   externalObjects: {}
   serializedVersion: 4
@@ -9,7 +9,7 @@ TrueTypeFontImporter:
   characterPadding: 1
   includeFontData: 1
   fontNames:
-  - Science Gothic Expanded
+  - Science Gothic Condensed
   fallbackFontReferences: []
   customCharacters: 
   fontRenderingMode: 0
