@@ -92,7 +92,7 @@ AudioMixerController:
     - c7b009705d7dcbd409d4a31daccf8be0
     name: View
   m_CurrentViewIndex: 0
-  m_TargetSnapshot: {fileID: 5868151105334874147}
+  m_TargetSnapshot: {fileID: 24500006}
 --- !u!243 &24300002
 AudioMixerGroupController:
   m_ObjectHideFlags: 0
@@ -219,6 +219,6 @@ AudioMixerSnapshotController:
   m_AudioMixer: {fileID: 24100000}
   m_SnapshotID: cda8fcda3d303b648a3cb3dc8911a04c
   m_FloatValues:
-    aad24651bc2a60d4eb5efab296a5dd57: -19.89854
+    aad24651bc2a60d4eb5efab296a5dd57: -21.737835
     5b149e1c21823514f89118dd2ff79b3d: -10.692407
   m_TransitionOverrides: {}
