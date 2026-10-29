@@ -2569,7 +2569,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 6418180475301049370, guid: d4d19dd03451b3e44b5cf9e3d936ecea, type: 2}
   m_PlayOnAwake: 1
-  m_Volume: 0.385
+  m_Volume: 0.506
   m_Pitch: 1
   Loop: 1
   Mute: 0
