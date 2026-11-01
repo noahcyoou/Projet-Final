@@ -24,5 +24,6 @@ https://fonts.google.com/specimen/Science+Gothic?query=sci
 https://assetstore.unity.com/packages/2d/textures-materials/sky/skybox-series-free-103633
 https://kenney.nl/assets/ui-pack-sci-fi
 https://ckgndodocat.itch.io/cyberpunk-ui-asset-pack-v1?download
+https://free-game-assets.itch.io/free-skill-3232-icons-for-cyberpunk-game
 ---
 ### Scripts :
