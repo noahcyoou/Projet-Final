@@ -1905,6 +1905,12 @@ MonoBehaviour:
   enfoncement: 0
   bloodPrefab: {fileID: 2984863361644173244, guid: 92a5ac2e14b35644da57c2e54d9071b6, type: 3}
   bloodLifetime: 2
+  sonsDegat:
+  - {fileID: 8300000, guid: 96b7cdee71165c9448c34bc7d88d3a67, type: 3}
+  sonsMort:
+  - {fileID: 8300000, guid: aa7f260a6a812804187b340c0a67341d, type: 3}
+  volumeSons: 1
+  variationPitch: 0.1
   debugLogs: 1
 --- !u!195 &8860626752051496560
 NavMeshAgent:
@@ -1958,7 +1964,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AlienAttack
   joueur: {fileID: 0}
   rayonDetection: 0
-  portee: 5.3
+  portee: 8.87
   vitessePoursuite: 3.5
   vitesseRotation: 360
   delaiImpact: 0.6
@@ -1981,6 +1987,10 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   animator: {fileID: 0}
+  sonsAttaque: []
+  sonsImpact: []
+  volumeSons: 1
+  variationPitch: 0.1
   debugLogs: 0
 --- !u!114 &9165207949717438842
 MonoBehaviour:
