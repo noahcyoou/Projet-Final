@@ -1798,11 +1798,7 @@ GameObject:
   - component: {fileID: 2319009394264277598}
   - component: {fileID: 1815387489515904705}
   - component: {fileID: 8972962145470634043}
-  - component: {fileID: 6522196779492133997}
   - component: {fileID: 8860626752051496560}
-  - component: {fileID: 1937403666579168587}
-  - component: {fileID: 8422497853871626246}
-  - component: {fileID: 9165207949717438842}
   - component: {fileID: -5509335685988884381}
   m_Layer: 0
   m_Name: alienGrand 1
@@ -1877,41 +1873,6 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
---- !u!114 &6522196779492133997
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4978578037053147872}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ffe1354b0790994469854e4249cb2cac, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
-  vie: 8
-  hitColor: {r: 1, g: 0, b: 0, a: 1}
-  flashDuration: 0.3
-  animator: {fileID: 7562611937481536702}
-  hurtPauseTime: 0.4
-  dureeChute: 0.6
-  angleRebond: 6
-  dureeRebond: 0.3
-  margeSol: 0.05
-  poofPrefab: {fileID: 0}
-  cendreColor: {r: 0.67295593, g: 0.67295593, b: 0.67295593, a: 1}
-  pauseAvantDecomposition: 0.5
-  dureeDecomposition: 0.5
-  enfoncement: 0
-  bloodPrefab: {fileID: 2984863361644173244, guid: 92a5ac2e14b35644da57c2e54d9071b6, type: 3}
-  bloodLifetime: 2
-  sonsDegat:
-  - {fileID: 8300000, guid: 96b7cdee71165c9448c34bc7d88d3a67, type: 3}
-  sonsMort:
-  - {fileID: 8300000, guid: aa7f260a6a812804187b340c0a67341d, type: 3}
-  volumeSons: 1
-  variationPitch: 0.1
-  debugLogs: 1
 --- !u!195 &8860626752051496560
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -1934,84 +1895,6 @@ NavMeshAgent:
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
---- !u!114 &1937403666579168587
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4978578037053147872}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c1fd3a6a7cad89a489bff43231e771f9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
-  wanderRadius: 4
-  waitTime: 2
-  animator: {fileID: 0}
-  suspendu: 0
---- !u!114 &8422497853871626246
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4978578037053147872}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 29bc9846d279c5940bc6940b5a34b128, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AlienAttack
-  joueur: {fileID: 0}
-  rayonDetection: 0
-  portee: 8.87
-  vitessePoursuite: 3.5
-  vitesseRotation: 360
-  delaiImpact: 0.6
-  dureeAttaque: 1.7
-  cooldown: 2
-  margeImpact: 0.5
-  surImpact:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: Health, Assembly-CSharp
-        m_MethodName: Remove
-        m_Mode: 3
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 40
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-  animator: {fileID: 0}
-  sonsAttaque: []
-  sonsImpact: []
-  volumeSons: 1
-  variationPitch: 0.1
-  debugLogs: 0
---- !u!114 &9165207949717438842
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4978578037053147872}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e5debfd4bb697a946a6d3c16b3f2515e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AlienLoot
-  prefabObjet: {fileID: 2005889253511926877, guid: 0003884aefbcc364bb9b8e3d306f0f81, type: 3}
-  objetDeLaScene: {fileID: 0}
-  chance: 1
-  decalage: {x: 0, y: 0.5, z: 0}
-  poserSurLeSol: 1
-  hauteurSurSol: 0.6
-  forceSaut: 3
-  debugLogs: 1
 --- !u!82 &-5509335685988884381
 AudioSource:
   m_ObjectHideFlags: 0
