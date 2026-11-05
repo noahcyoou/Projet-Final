@@ -42077,6 +42077,126 @@ Transform:
   m_Children: []
   m_Father: {fileID: 472961283}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &711006346
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 711006350}
+  - component: {fileID: 711006349}
+  - component: {fileID: 711006348}
+  - component: {fileID: 711006347}
+  m_Layer: 0
+  m_Name: Hitbox
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &711006347
+MonoBehaviour:
+  m_ObjectHideFlags: 2
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 711006346}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 021ce74f3be9f4ad2aeff0a1bcb9115d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ColliderEventSystem::ColliderEventSystem.InvokeEventsAction
+  Events:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1764366455}
+        m_TargetAssemblyTypeName: Health, Assembly-CSharp
+        m_MethodName: Remove
+        m_Mode: 3
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 20
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 8667990152640141592}
+        m_TargetAssemblyTypeName: NPCFollower, Assembly-CSharp
+        m_MethodName: HitboxOff
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &711006348
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 711006346}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a92f28de6ef04b69ab05194dfd044ea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ColliderEventSystem::ColliderEventSystem.ColliderEvent
+  conditions: []
+  actions:
+  - {fileID: 711006347}
+  exitActions: []
+  holdTime: 0
+  afterTrigger: 3
+  debugLogging: 1
+  showHintMaterial: 0
+  hintTargetMode: 1
+  hintRenderer: {fileID: 0}
+  hintMaterial: {fileID: 0}
+  requiredTags:
+  - Player
+  debugColor: {r: 1, g: 0.4, b: 0, a: 0.3}
+--- !u!65 &711006349
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 711006346}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!4 &711006350
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 711006346}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0, y: 1.5, z: 2.71}
+  m_LocalScale: {x: 4.8623047, y: 4.8623047, z: 1.8628949}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8667990152640141591}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &712588824
 GameObject:
   m_ObjectHideFlags: 0
@@ -104205,6 +104325,63 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 4300000, guid: e554b1ced7e574e68b01a47c95fa9ad9, type: 3}
+--- !u!1001 &1703582504
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 8667990152640141591}
+    m_Modifications:
+    - target: {fileID: 2005889253511926877, guid: 0003884aefbcc364bb9b8e3d306f0f81, type: 3}
+      propertyPath: m_Name
+      value: cle1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8565827880544932832, guid: 0003884aefbcc364bb9b8e3d306f0f81, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.133
+      objectReference: {fileID: 0}
+    - target: {fileID: 8565827880544932832, guid: 0003884aefbcc364bb9b8e3d306f0f81, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2.947
+      objectReference: {fileID: 0}
+    - target: {fileID: 8565827880544932832, guid: 0003884aefbcc364bb9b8e3d306f0f81, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.12
+      objectReference: {fileID: 0}
+    - target: {fileID: 8565827880544932832, guid: 0003884aefbcc364bb9b8e3d306f0f81, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.93663067
+      objectReference: {fileID: 0}
+    - target: {fileID: 8565827880544932832, guid: 0003884aefbcc364bb9b8e3d306f0f81, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.00000007975293
+      objectReference: {fileID: 0}
+    - target: {fileID: 8565827880544932832, guid: 0003884aefbcc364bb9b8e3d306f0f81, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.35031837
+      objectReference: {fileID: 0}
+    - target: {fileID: 8565827880544932832, guid: 0003884aefbcc364bb9b8e3d306f0f81, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.00000017059321
+      objectReference: {fileID: 0}
+    - target: {fileID: 8565827880544932832, guid: 0003884aefbcc364bb9b8e3d306f0f81, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8565827880544932832, guid: 0003884aefbcc364bb9b8e3d306f0f81, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8565827880544932832, guid: 0003884aefbcc364bb9b8e3d306f0f81, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 0003884aefbcc364bb9b8e3d306f0f81, type: 3}
 --- !u!1 &1703774455
 GameObject:
   m_ObjectHideFlags: 0
@@ -110500,6 +110677,16 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 4300000, guid: e554b1ced7e574e68b01a47c95fa9ad9, type: 3}
+--- !u!1 &1793265646 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2005889253511926877, guid: 0003884aefbcc364bb9b8e3d306f0f81, type: 3}
+  m_PrefabInstance: {fileID: 1703582504}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1793265651 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8565827880544932832, guid: 0003884aefbcc364bb9b8e3d306f0f81, type: 3}
+  m_PrefabInstance: {fileID: 1703582504}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1795518425
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -134387,6 +134574,7 @@ GameObject:
   m_Component:
   - component: {fileID: 458004774856468880}
   - component: {fileID: 3501529617287524343}
+  - component: {fileID: 3501529617287524344}
   m_Layer: 0
   m_Name: Alien Ninja Creature
   m_TagString: Untagged
@@ -135767,6 +135955,33 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &3501529617287524344
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2184336802255638209}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d36ffb020b670e4092a286d175cc571, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AnimationEventRelay
+  onAnimationEvent:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 8667990152640141592}
+        m_TargetAssemblyTypeName: NPCFollower, Assembly-CSharp
+        m_MethodName: HitboxOn
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!4 &3548697753911771387
 Transform:
   m_ObjectHideFlags: 0
@@ -140640,24 +140855,6 @@ MonoBehaviour:
   m_Script: {fileID: 0}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AlienAttack
-  joueur: {fileID: 0}
-  rayonDetection: 0
-  portee: 3.5
-  vitessePoursuite: 3.5
-  vitesseRotation: 360
-  delaiImpact: 0.6
-  dureeAttaque: 1.7
-  cooldown: 1.5
-  margeImpact: 0.5
-  surImpact:
-    m_PersistentCalls:
-      m_Calls: []
-  animator: {fileID: 0}
-  sonsAttaque: []
-  sonsImpact: []
-  volumeSons: 1
-  variationPitch: 0.1
-  debugLogs: 0
 --- !u!4 &8448643062916344176
 Transform:
   m_ObjectHideFlags: 0
@@ -141020,6 +141217,8 @@ Transform:
   - {fileID: 809392926}
   - {fileID: 586104481}
   - {fileID: 1084007652}
+  - {fileID: 711006350}
+  - {fileID: 1793265651}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 79.981, z: 0}
 --- !u!114 &8667990152640141592
@@ -141049,7 +141248,7 @@ MonoBehaviour:
   attackCooldown: 1.5
   attackTrigger: attack
   requireLineOfSight: 1
-  hitbox: {fileID: 0}
+  hitbox: {fileID: 711006346}
   onAttack:
     m_PersistentCalls:
       m_Calls: []
@@ -141191,6 +141390,18 @@ MonoBehaviour:
           m_FloatArgument: 1
           m_StringArgument: Die
           m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1793265646}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 1
+          m_StringArgument: Die
+          m_BoolArgument: 1
         m_CallState: 2
 --- !u!1001 &8669960855989064075
 PrefabInstance:
