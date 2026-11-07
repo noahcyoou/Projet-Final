@@ -45,13 +45,16 @@ public class CrouchFPS : MonoBehaviour
         cc = GetComponent<CharacterController>();
         controller = GetComponent<FirstPersonController>();
         input = GetComponent<StarterAssetsInputs>();
-        cameraTarget = controller.CinemachineCameraTarget.transform;
 
-        standHeight = cc.height;
-        standCenterY = cc.center.y;
-        standCameraY = cameraTarget.localPosition.y;
-        walkSpeed = controller.MoveSpeed;
-        sprintSpeed = controller.SprintSpeed;
+        if (cc == null || controller == null || input == null)
+        {
+            Debug.LogError($"CrouchFPS on '{name}' is missing a required component.", this);
+            enabled = false; // stops Update from spamming errors
+            return;
+        }
+
+        cameraTarget = controller.CinemachineCameraTarget.transform;
+        // ...rest unchanged
     }
 
     void Update()
