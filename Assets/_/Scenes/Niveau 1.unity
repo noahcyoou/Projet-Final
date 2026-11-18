@@ -3044,6 +3044,7 @@ GameObject:
   - component: {fileID: 38239214}
   - component: {fileID: 38239213}
   - component: {fileID: 38239212}
+  - component: {fileID: 38239216}
   m_Layer: 0
   m_Name: AlienBig
   m_TagString: Untagged
@@ -3096,7 +3097,7 @@ Rigidbody:
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
   m_UseGravity: 0
-  m_IsKinematic: 0
+  m_IsKinematic: 1
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
@@ -3132,13 +3133,48 @@ Transform:
   m_GameObject: {fileID: 38239211}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -8.29, y: 0, z: 5.16}
+  m_LocalPosition: {x: -8.29, y: 0.24, z: 5.16}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1306169017}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &38239216
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 38239211}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9609af0cfec0d234089cc50b58e187bb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NPCFollower
+  target: {fileID: 3787484815817645480}
+  contactRadius: 3.5
+  detectionRadius: 9
+  walkSpeed: 1.5
+  halfTurnDuration: 0.25
+  maxAngleToMove: 30
+  runWhenChasing: 1
+  chaseSpeed: 3
+  animator: {fileID: 1306169018}
+  walkParameter: walking
+  chaseParameter: run
+  canAttack: 1
+  attackCooldown: 3
+  attackTrigger: attack
+  requireLineOfSight: 1
+  hitbox: {fileID: 0}
+  onAttack:
+    m_PersistentCalls:
+      m_Calls: []
+  wanderWhenLost: 1
+  wanderMinDistance: 4.5
+  wanderMaxDistance: 8
+  pauseMinMax: {x: 1, y: 3}
 --- !u!1001 &38307579
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -80342,6 +80378,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 7dc53e1fbf34d8245a262dc7c036da0a, type: 3}
   m_PrefabInstance: {fileID: 2022763314}
   m_PrefabAsset: {fileID: 0}
+--- !u!95 &1306169018 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 7dc53e1fbf34d8245a262dc7c036da0a, type: 3}
+  m_PrefabInstance: {fileID: 2022763314}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1310484072
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -89646,7 +89687,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3347711656112199452, guid: 61b67707eca8b45929d8ccbab195c0ea, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -782.38336
+      value: -777.1
       objectReference: {fileID: 0}
     - target: {fileID: 3347711656112199452, guid: 61b67707eca8b45929d8ccbab195c0ea, type: 3}
       propertyPath: m_LocalPosition.y
@@ -123250,6 +123291,14 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 7dc53e1fbf34d8245a262dc7c036da0a, type: 3}
       propertyPath: m_Name
       value: Alien Ninja Creature
+      objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: 7dc53e1fbf34d8245a262dc7c036da0a, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 706e9695f2393a249829efe5601a3f18, type: 2}
+    - target: {fileID: 5866666021909216657, guid: 7dc53e1fbf34d8245a262dc7c036da0a, type: 3}
+      propertyPath: m_ApplyRootMotion
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
