@@ -42,3 +42,24 @@ Tous les sons proviennent de [Pixabay]([https://pixabay.com/](https://pixabay.co
 ##  Police
 
 [Science Gothic](https://fonts.google.com/specimen/Science+Gothic) (Google Fonts)
+
+## Scriptes
+
+| Script | Fonction|
+|---|---|
+| `CrouchFPS` | Accroupissement du joueur (touche maintenue ou bascule), hauteur de capsule et caméra ajustées, vérification du plafond |
+| `ExtraJumpsTPS` | Sauts multiples avec une hauteur différente pour chaque saut |
+| `Controles25D` | Verrouille le déplacement sur un seul axe (style 2.5D) |
+| `MatchCameraYaw` | Aligne la rotation du joueur sur celle de la caméra |
+| `Tir` | Tir de projectiles au clic de la souris |
+| `Health` | Points de vie, barre et texte d'affichage, événements de dégâts, de soin et de mort |
+| `NPCWander` | PNJ qui erre au hasard sur le NavMesh |
+| `NPCFollower` | PNJ qui détecte, poursuit et attaque le joueur, avec hitbox activée par l'animation |
+| `Turret` | Tourelle qui pivote vers le joueur et tire à intervalle régulier |
+| `AnimationEventRelay` | Relaie les événements d'animation vers des UnityEvents |
+| `PauseMenu` | Menu pause (reprendre, contrôles, quitter) |
+| `ChangeScene` | Changement de scène avec un court délai |
+| `QuitGame` | Bouton Quitter |
+| `CursorFree` | Libère le curseur dans les scènes de menu |
+| `AudioSnapshotSwitcher` | Transitions entre les snapshots de l'Audio Mixer (normal, pause) |
+| `IdleAnimation` | Flottement, rotation et pulsation des objets du décor |
