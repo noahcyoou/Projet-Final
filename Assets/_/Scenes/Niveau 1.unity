@@ -25138,6 +25138,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 3787484815817645480}
     - target: {fileID: 7368321115777644674, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
+      propertyPath: bulletPrefab
+      value: 
+      objectReference: {fileID: 9143881633025150021, guid: 841ffe541e38ff44699ca898d404ecd4, type: 3}
+    - target: {fileID: 7368321115777644674, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
       propertyPath: onShoot.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1764366455}
@@ -37299,6 +37303,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 3787484815817645480}
     - target: {fileID: 7368321115777644674, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
+      propertyPath: bulletPrefab
+      value: 
+      objectReference: {fileID: 9143881633025150021, guid: 841ffe541e38ff44699ca898d404ecd4, type: 3}
+    - target: {fileID: 7368321115777644674, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
       propertyPath: onShoot.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1764366455}
@@ -38173,6 +38181,10 @@ PrefabInstance:
       propertyPath: target
       value: 
       objectReference: {fileID: 3787484815817645480}
+    - target: {fileID: 7368321115777644674, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
+      propertyPath: bulletPrefab
+      value: 
+      objectReference: {fileID: 9143881633025150021, guid: 841ffe541e38ff44699ca898d404ecd4, type: 3}
     - target: {fileID: 7368321115777644674, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
       propertyPath: onShoot.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -47582,6 +47594,10 @@ PrefabInstance:
       propertyPath: target
       value: 
       objectReference: {fileID: 3787484815817645480}
+    - target: {fileID: 7368321115777644674, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
+      propertyPath: bulletPrefab
+      value: 
+      objectReference: {fileID: 9143881633025150021, guid: 841ffe541e38ff44699ca898d404ecd4, type: 3}
     - target: {fileID: 7368321115777644674, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
       propertyPath: onShoot.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -68846,6 +68862,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 3787484815817645480}
     - target: {fileID: 7368321115777644674, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
+      propertyPath: bulletPrefab
+      value: 
+      objectReference: {fileID: 9143881633025150021, guid: 841ffe541e38ff44699ca898d404ecd4, type: 3}
+    - target: {fileID: 7368321115777644674, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
       propertyPath: onShoot.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1764366455}
@@ -72676,6 +72696,10 @@ PrefabInstance:
       propertyPath: target
       value: 
       objectReference: {fileID: 3787484815817645480}
+    - target: {fileID: 7368321115777644674, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
+      propertyPath: bulletPrefab
+      value: 
+      objectReference: {fileID: 9143881633025150021, guid: 841ffe541e38ff44699ca898d404ecd4, type: 3}
     - target: {fileID: 7368321115777644674, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
       propertyPath: onShoot.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -85830,6 +85854,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 3787484815817645480}
     - target: {fileID: 7368321115777644674, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
+      propertyPath: bulletPrefab
+      value: 
+      objectReference: {fileID: 9143881633025150021, guid: 841ffe541e38ff44699ca898d404ecd4, type: 3}
+    - target: {fileID: 7368321115777644674, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
       propertyPath: onShoot.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1764366455}
@@ -95376,6 +95404,10 @@ PrefabInstance:
       propertyPath: target
       value: 
       objectReference: {fileID: 3787484815817645480}
+    - target: {fileID: 7368321115777644674, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
+      propertyPath: bulletPrefab
+      value: 
+      objectReference: {fileID: 9143881633025150021, guid: 841ffe541e38ff44699ca898d404ecd4, type: 3}
     - target: {fileID: 7368321115777644674, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
       propertyPath: onShoot.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -115566,6 +115598,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 3787484815817645480}
     - target: {fileID: 7368321115777644674, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
+      propertyPath: bulletPrefab
+      value: 
+      objectReference: {fileID: 9143881633025150021, guid: 841ffe541e38ff44699ca898d404ecd4, type: 3}
+    - target: {fileID: 7368321115777644674, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
       propertyPath: onShoot.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1764366455}
@@ -117849,6 +117885,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 3787484815817645480}
     - target: {fileID: 7368321115777644674, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
+      propertyPath: bulletPrefab
+      value: 
+      objectReference: {fileID: 9143881633025150021, guid: 841ffe541e38ff44699ca898d404ecd4, type: 3}
+    - target: {fileID: 7368321115777644674, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
       propertyPath: onShoot.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1764366455}
@@ -118190,6 +118230,10 @@ PrefabInstance:
       propertyPath: target
       value: 
       objectReference: {fileID: 3787484815817645480}
+    - target: {fileID: 7368321115777644674, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
+      propertyPath: bulletPrefab
+      value: 
+      objectReference: {fileID: 9143881633025150021, guid: 841ffe541e38ff44699ca898d404ecd4, type: 3}
     - target: {fileID: 7368321115777644674, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
       propertyPath: onShoot.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -120448,6 +120492,10 @@ PrefabInstance:
       propertyPath: target
       value: 
       objectReference: {fileID: 3787484815817645480}
+    - target: {fileID: 7368321115777644674, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
+      propertyPath: bulletPrefab
+      value: 
+      objectReference: {fileID: 9143881633025150021, guid: 841ffe541e38ff44699ca898d404ecd4, type: 3}
     - target: {fileID: 7368321115777644674, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
       propertyPath: onShoot.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -134395,6 +134443,10 @@ PrefabInstance:
       propertyPath: target
       value: 
       objectReference: {fileID: 3787484815817645480}
+    - target: {fileID: 7368321115777644674, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
+      propertyPath: bulletPrefab
+      value: 
+      objectReference: {fileID: 9143881633025150021, guid: 841ffe541e38ff44699ca898d404ecd4, type: 3}
     - target: {fileID: 7368321115777644674, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
       propertyPath: onShoot.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 

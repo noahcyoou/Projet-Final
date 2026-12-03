@@ -6945,7 +6945,7 @@ MonoBehaviour:
   horizontalOnly: 1
   turnSpeed: 180
   maxAngleToShoot: 10
-  bulletPrefab: {fileID: 9143881633025150021, guid: ba51d1dac13cee64ea4a46451ea087c8, type: 3}
+  bulletPrefab: {fileID: 8400937778911989254, guid: 3c5535ca1c0ef3a45afe60bc5141e7a4, type: 3}
   fireStartingPoint: {fileID: 1205722353061275286}
   fireInterval: 1
   firstShotDelay: 0.5
