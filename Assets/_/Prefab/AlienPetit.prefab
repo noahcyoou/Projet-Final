@@ -6947,7 +6947,7 @@ MonoBehaviour:
   maxAngleToShoot: 10
   bulletPrefab: {fileID: 8400937778911989254, guid: 3c5535ca1c0ef3a45afe60bc5141e7a4, type: 3}
   fireStartingPoint: {fileID: 1205722353061275286}
-  fireInterval: 1
+  fireInterval: 0.5
   firstShotDelay: 0.5
   bulletSpeed: 20
   bulletLifetime: 3

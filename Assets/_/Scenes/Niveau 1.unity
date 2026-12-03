@@ -136669,7 +136669,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f47c9f7cd2ee27d4faaf1fd75bb091b5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tir
-  bulletPrefab: {fileID: 9143881633025150021, guid: ba51d1dac13cee64ea4a46451ea087c8, type: 3}
+  bulletPrefab: {fileID: 9143881633025150021, guid: 21430e758649c3f458831dc0fdec4b10, type: 3}
   fireStartingPoint: {fileID: 157578573}
   cam: {fileID: 9126740228288921106}
   speed: 60

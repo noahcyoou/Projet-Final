@@ -222,6 +222,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: missile_export
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 232a07e4a3d84344bb2b19137bb37a5c, type: 3}
+      propertyPath: m_TagString
+      value: Projectile
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

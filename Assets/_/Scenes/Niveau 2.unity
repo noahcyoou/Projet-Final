@@ -5862,9 +5862,21 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7368321115777644674, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
+      propertyPath: onShoot.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1518777032}
+    - target: {fileID: 7368321115777644674, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
+      propertyPath: onShoot.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Remove
+      objectReference: {fileID: 0}
+    - target: {fileID: 7368321115777644674, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
+      propertyPath: onShoot.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_IntArgument
+      value: 20
+      objectReference: {fileID: 0}
     - target: {fileID: 7890155248384818473, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
       propertyPath: m_LocalScale.x
-      value: 9.52
+      value: 25.68
       objectReference: {fileID: 0}
     - target: {fileID: 7890155248384818473, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
       propertyPath: m_LocalScale.y
@@ -55101,9 +55113,21 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7368321115777644674, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
+      propertyPath: onShoot.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1518777032}
+    - target: {fileID: 7368321115777644674, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
+      propertyPath: onShoot.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Remove
+      objectReference: {fileID: 0}
+    - target: {fileID: 7368321115777644674, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
+      propertyPath: onShoot.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_IntArgument
+      value: 20
+      objectReference: {fileID: 0}
     - target: {fileID: 7890155248384818473, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
       propertyPath: m_LocalScale.x
-      value: 9.52
+      value: 25.68
       objectReference: {fileID: 0}
     - target: {fileID: 7890155248384818473, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
       propertyPath: m_LocalScale.y
@@ -65901,9 +65925,21 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7368321115777644674, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
+      propertyPath: onShoot.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1518777032}
+    - target: {fileID: 7368321115777644674, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
+      propertyPath: onShoot.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Remove
+      objectReference: {fileID: 0}
+    - target: {fileID: 7368321115777644674, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
+      propertyPath: onShoot.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_IntArgument
+      value: 20
+      objectReference: {fileID: 0}
     - target: {fileID: 7890155248384818473, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
       propertyPath: m_LocalScale.x
-      value: 9.52
+      value: 25.68
       objectReference: {fileID: 0}
     - target: {fileID: 7890155248384818473, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
       propertyPath: m_LocalScale.y
@@ -90547,9 +90583,21 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7368321115777644674, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
+      propertyPath: onShoot.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1518777032}
+    - target: {fileID: 7368321115777644674, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
+      propertyPath: onShoot.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Remove
+      objectReference: {fileID: 0}
+    - target: {fileID: 7368321115777644674, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
+      propertyPath: onShoot.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_IntArgument
+      value: 20
+      objectReference: {fileID: 0}
     - target: {fileID: 7890155248384818473, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
       propertyPath: m_LocalScale.x
-      value: 9.52
+      value: 25.68
       objectReference: {fileID: 0}
     - target: {fileID: 7890155248384818473, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
       propertyPath: m_LocalScale.y
@@ -134739,7 +134787,7 @@ Transform:
   m_GameObject: {fileID: 920067529}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.68348193, z: -0, w: 0.7299675}
-  m_LocalPosition: {x: -0.1, y: 1.16, z: 0.04}
+  m_LocalPosition: {x: -0.07, y: 1.16, z: 0.45}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -134823,9 +134871,21 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7368321115777644674, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
+      propertyPath: onShoot.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1518777032}
+    - target: {fileID: 7368321115777644674, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
+      propertyPath: onShoot.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Remove
+      objectReference: {fileID: 0}
+    - target: {fileID: 7368321115777644674, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
+      propertyPath: onShoot.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_IntArgument
+      value: 20
+      objectReference: {fileID: 0}
     - target: {fileID: 7890155248384818473, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
       propertyPath: m_LocalScale.x
-      value: 9.52
+      value: 25.68
       objectReference: {fileID: 0}
     - target: {fileID: 7890155248384818473, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
       propertyPath: m_LocalScale.y
@@ -166901,9 +166961,21 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7368321115777644674, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
+      propertyPath: onShoot.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1518777032}
+    - target: {fileID: 7368321115777644674, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
+      propertyPath: onShoot.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Remove
+      objectReference: {fileID: 0}
+    - target: {fileID: 7368321115777644674, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
+      propertyPath: onShoot.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_IntArgument
+      value: 20
+      objectReference: {fileID: 0}
     - target: {fileID: 7890155248384818473, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
       propertyPath: m_LocalScale.x
-      value: 9.52
+      value: 25.68
       objectReference: {fileID: 0}
     - target: {fileID: 7890155248384818473, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
       propertyPath: m_LocalScale.y
@@ -197162,9 +197234,21 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7368321115777644674, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
+      propertyPath: onShoot.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1518777032}
+    - target: {fileID: 7368321115777644674, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
+      propertyPath: onShoot.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Remove
+      objectReference: {fileID: 0}
+    - target: {fileID: 7368321115777644674, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
+      propertyPath: onShoot.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_IntArgument
+      value: 20
+      objectReference: {fileID: 0}
     - target: {fileID: 7890155248384818473, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
       propertyPath: m_LocalScale.x
-      value: 9.52
+      value: 25.68
       objectReference: {fileID: 0}
     - target: {fileID: 7890155248384818473, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
       propertyPath: m_LocalScale.y
@@ -218951,9 +219035,21 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7368321115777644674, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
+      propertyPath: onShoot.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1518777032}
+    - target: {fileID: 7368321115777644674, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
+      propertyPath: onShoot.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Remove
+      objectReference: {fileID: 0}
+    - target: {fileID: 7368321115777644674, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
+      propertyPath: onShoot.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_IntArgument
+      value: 20
+      objectReference: {fileID: 0}
     - target: {fileID: 7890155248384818473, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
       propertyPath: m_LocalScale.x
-      value: 9.1273
+      value: 25.68
       objectReference: {fileID: 0}
     - target: {fileID: 7890155248384818473, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
       propertyPath: m_LocalScale.y
@@ -224192,9 +224288,21 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7368321115777644674, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
+      propertyPath: onShoot.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1518777032}
+    - target: {fileID: 7368321115777644674, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
+      propertyPath: onShoot.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Remove
+      objectReference: {fileID: 0}
+    - target: {fileID: 7368321115777644674, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
+      propertyPath: onShoot.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_IntArgument
+      value: 20
+      objectReference: {fileID: 0}
     - target: {fileID: 7890155248384818473, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
       propertyPath: m_LocalScale.x
-      value: 9.52
+      value: 25.68
       objectReference: {fileID: 0}
     - target: {fileID: 7890155248384818473, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
       propertyPath: m_LocalScale.y
@@ -277412,9 +277520,21 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7368321115777644674, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
+      propertyPath: onShoot.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1518777032}
+    - target: {fileID: 7368321115777644674, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
+      propertyPath: onShoot.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Remove
+      objectReference: {fileID: 0}
+    - target: {fileID: 7368321115777644674, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
+      propertyPath: onShoot.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_IntArgument
+      value: 20
+      objectReference: {fileID: 0}
     - target: {fileID: 7890155248384818473, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
       propertyPath: m_LocalScale.x
-      value: 9.52
+      value: 25.68
       objectReference: {fileID: 0}
     - target: {fileID: 7890155248384818473, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
       propertyPath: m_LocalScale.y
@@ -295151,9 +295271,21 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7368321115777644674, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
+      propertyPath: onShoot.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1518777032}
+    - target: {fileID: 7368321115777644674, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
+      propertyPath: onShoot.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Remove
+      objectReference: {fileID: 0}
+    - target: {fileID: 7368321115777644674, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
+      propertyPath: onShoot.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_IntArgument
+      value: 20
+      objectReference: {fileID: 0}
     - target: {fileID: 7890155248384818473, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
       propertyPath: m_LocalScale.x
-      value: 9.52
+      value: 25.68
       objectReference: {fileID: 0}
     - target: {fileID: 7890155248384818473, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
       propertyPath: m_LocalScale.y
@@ -305699,9 +305831,21 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7368321115777644674, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
+      propertyPath: onShoot.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1518777032}
+    - target: {fileID: 7368321115777644674, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
+      propertyPath: onShoot.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Remove
+      objectReference: {fileID: 0}
+    - target: {fileID: 7368321115777644674, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
+      propertyPath: onShoot.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_IntArgument
+      value: 20
+      objectReference: {fileID: 0}
     - target: {fileID: 7890155248384818473, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
       propertyPath: m_LocalScale.x
-      value: 9.52
+      value: 25.68
       objectReference: {fileID: 0}
     - target: {fileID: 7890155248384818473, guid: 7174371a777f2dc40af40dcb8f75f3f7, type: 3}
       propertyPath: m_LocalScale.y
@@ -359158,7 +359302,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f47c9f7cd2ee27d4faaf1fd75bb091b5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tir
-  bulletPrefab: {fileID: 9143881633025150021, guid: ba51d1dac13cee64ea4a46451ea087c8, type: 3}
+  bulletPrefab: {fileID: 9143881633025150021, guid: 21430e758649c3f458831dc0fdec4b10, type: 3}
   fireStartingPoint: {fileID: 920067530}
   cam: {fileID: 8404203738641505229}
   speed: 60
