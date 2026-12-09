@@ -65573,6 +65573,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: Trigger Cube (1) 1 (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 2330216254307317222, guid: e06727e80ba21314e9a15d91e84d805f, type: 3}
+      propertyPath: target
+      value: 
+      objectReference: {fileID: 1210884052}
+    - target: {fileID: 6078677306606668125, guid: e06727e80ba21314e9a15d91e84d805f, type: 3}
+      propertyPath: Events.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1764366455}
+    - target: {fileID: 6078677306606668125, guid: e06727e80ba21314e9a15d91e84d805f, type: 3}
+      propertyPath: Events.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Add
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -105860,6 +105872,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: Trigger Cube (1) 1
       objectReference: {fileID: 0}
+    - target: {fileID: 2330216254307317222, guid: e06727e80ba21314e9a15d91e84d805f, type: 3}
+      propertyPath: target
+      value: 
+      objectReference: {fileID: 1210884052}
+    - target: {fileID: 6078677306606668125, guid: e06727e80ba21314e9a15d91e84d805f, type: 3}
+      propertyPath: Events.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1764366455}
+    - target: {fileID: 6078677306606668125, guid: e06727e80ba21314e9a15d91e84d805f, type: 3}
+      propertyPath: Events.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Add
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -132635,6 +132659,18 @@ PrefabInstance:
     - target: {fileID: 2305519256100807446, guid: e06727e80ba21314e9a15d91e84d805f, type: 3}
       propertyPath: m_Name
       value: Trigger Cube (1) 1 (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 2330216254307317222, guid: e06727e80ba21314e9a15d91e84d805f, type: 3}
+      propertyPath: target
+      value: 
+      objectReference: {fileID: 1210884052}
+    - target: {fileID: 6078677306606668125, guid: e06727e80ba21314e9a15d91e84d805f, type: 3}
+      propertyPath: Events.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1764366455}
+    - target: {fileID: 6078677306606668125, guid: e06727e80ba21314e9a15d91e84d805f, type: 3}
+      propertyPath: Events.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Add
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
