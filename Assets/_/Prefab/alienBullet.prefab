@@ -12,9 +12,9 @@ GameObject:
   - component: {fileID: 3988378309547744361}
   - component: {fileID: 3272088842901633351}
   - component: {fileID: 1841545580465285310}
-  m_Layer: 6
+  m_Layer: 0
   m_Name: Sphere
-  m_TagString: Untagged
+  m_TagString: EnemyProjectile
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -123,9 +123,9 @@ GameObject:
   - component: {fileID: 7514399020262186409}
   - component: {fileID: 6759253230240895512}
   - component: {fileID: 7785176644570261028}
-  m_Layer: 6
+  m_Layer: 0
   m_Name: alienBullet
-  m_TagString: alienbullet
+  m_TagString: EnemyProjectile
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
