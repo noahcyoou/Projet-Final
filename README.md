@@ -6,6 +6,17 @@ Techniques d'intégration multimédias, Collège Montmorency
 
 ---
 
+## Touches
+---
+WASD: deplacements
+---
+E: intéragir
+---
+ESC: menu
+---
+SHIFT: déplacement plus rapide
+---
+
 ## Visuels
 
 | Catégorie | Asset | Source |
